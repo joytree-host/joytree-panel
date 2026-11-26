@@ -48,6 +48,21 @@
     --jt-danger: #f85149;
     --jt-warning: #d29922;
     --jt-shadow: 0 1px 0 rgba(1, 4, 9, .6), 0 8px 24px rgba(1, 4, 9, .45);
+
+    /* buttons: same values as the Joytree site (dashboard-github-dark.css) */
+    --jt-btn-bg: #0d1117;
+    --jt-btn-border: #3d444d;
+    --jt-btn-fg: #f0f6fc;
+    --jt-btn-hover-bg: #151b23;
+    --jt-btn-hover-border: #656c76;
+    --jt-btn-primary-bg: #059669;
+    --jt-btn-primary-hover: #10b981;
+    --jt-btn-primary-fg: #ffffff;
+    --jt-btn-primary-border: rgba(240, 246, 252, .1);
+    --jt-btn-danger-bg: #dc2626;
+    --jt-btn-danger-hover: #ef4444;
+    --jt-btn-danger-border: #b91c1c;
+    --jt-btn-danger-fg: #ffffff;
 }
 
 /* ---------- light (GitHub light) ---------- */
@@ -89,6 +104,21 @@
     --jt-danger: #cf222e;
     --jt-warning: #9a6700;
     --jt-shadow: 0 1px 0 rgba(31, 35, 40, .04), 0 8px 24px rgba(140, 149, 159, .2);
+
+    /* buttons: same values as the Joytree site (dashboard-github.css) */
+    --jt-btn-bg: #ffffff;
+    --jt-btn-border: #d0d7de;
+    --jt-btn-fg: #1f2328;
+    --jt-btn-hover-bg: #f6f8fa;
+    --jt-btn-hover-border: #afb8c1;
+    --jt-btn-primary-bg: #10b981;
+    --jt-btn-primary-hover: #059669;
+    --jt-btn-primary-fg: #04130c;
+    --jt-btn-primary-border: #10b981;
+    --jt-btn-danger-bg: #dc2626;
+    --jt-btn-danger-hover: #b91c1c;
+    --jt-btn-danger-border: #b91c1c;
+    --jt-btn-danger-fg: #ffffff;
 }
 
 @media (prefers-color-scheme: light) {
@@ -128,6 +158,21 @@
         --jt-danger: #cf222e;
         --jt-warning: #9a6700;
         --jt-shadow: 0 1px 0 rgba(31, 35, 40, .04), 0 8px 24px rgba(140, 149, 159, .2);
+
+        /* buttons: same values as the Joytree site (dashboard-github.css) */
+        --jt-btn-bg: #ffffff;
+        --jt-btn-border: #d0d7de;
+        --jt-btn-fg: #1f2328;
+        --jt-btn-hover-bg: #f6f8fa;
+        --jt-btn-hover-border: #afb8c1;
+        --jt-btn-primary-bg: #10b981;
+        --jt-btn-primary-hover: #059669;
+        --jt-btn-primary-fg: #04130c;
+        --jt-btn-primary-border: #10b981;
+        --jt-btn-danger-bg: #dc2626;
+        --jt-btn-danger-hover: #b91c1c;
+        --jt-btn-danger-border: #b91c1c;
+        --jt-btn-danger-fg: #ffffff;
     }
 }
 

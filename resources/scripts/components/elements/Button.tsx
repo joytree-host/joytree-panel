@@ -10,81 +10,108 @@ interface Props {
     isSecondary?: boolean;
 }
 
+/**
+ * Joytree button: identical to the buttons on the Joytree dashboard (10px radius, 40px tall, outlined neutral,
+ * solid green primary, solid red danger). All colours come from --jt-btn-* in joytree-theme.css.
+ */
 const ButtonStyle = styled.button<Omit<Props, 'isLoading'>>`
-    ${tw`relative inline-block rounded p-2 uppercase tracking-wide text-sm transition-all duration-150 border`};
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 0 16px;
+    border-color: var(--jt-btn-border);
+    border-radius: 10px;
+    background: var(--jt-btn-bg);
+    color: var(--jt-btn-fg);
+    font: 500 14px/20px 'IBM Plex Sans', system-ui, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 
+    &:hover:not(:disabled) {
+        background: var(--jt-btn-hover-bg);
+        border-color: var(--jt-btn-hover-border);
+    }
+
+    /* primary: the default solid button, also used for "green" */
     ${(props) =>
-        ((!props.isSecondary && !props.color) || props.color === 'primary') &&
-        css<Props>`
-            ${(props) => !props.isSecondary && tw`bg-primary-500 border-primary-600 border text-primary-50`};
-
-            &:hover:not(:disabled) {
-                ${tw`bg-primary-600 border-primary-700`};
-            }
-        `};
-
-    ${(props) =>
-        props.color === 'grey' &&
+        !props.isSecondary &&
+        (!props.color || props.color === 'primary' || props.color === 'green') &&
         css`
-            ${tw`border-neutral-600 bg-neutral-500 text-neutral-50`};
+            background: var(--jt-btn-primary-bg);
+            border-color: var(--jt-btn-primary-border);
+            color: var(--jt-btn-primary-fg);
+            font-weight: 600;
 
             &:hover:not(:disabled) {
-                ${tw`bg-neutral-600 border-neutral-700`};
+                background: var(--jt-btn-primary-hover);
+                border-color: var(--jt-btn-primary-border);
             }
         `};
 
     ${(props) =>
-        props.color === 'green' &&
-        css<Props>`
-            ${tw`border-green-600 bg-green-500 text-green-50`};
-
-            &:hover:not(:disabled) {
-                ${tw`bg-green-600 border-green-700`};
-            }
-
-            ${(props) =>
-                props.isSecondary &&
-                css`
-                    &:active:not(:disabled) {
-                        ${tw`bg-green-600 border-green-700`};
-                    }
-                `};
-        `};
-
-    ${(props) =>
+        !props.isSecondary &&
         props.color === 'red' &&
-        css<Props>`
-            ${tw`border-red-600 bg-red-500 text-red-50`};
+        css`
+            background: var(--jt-btn-danger-bg);
+            border-color: var(--jt-btn-danger-border);
+            color: var(--jt-btn-danger-fg);
+            font-weight: 600;
 
             &:hover:not(:disabled) {
-                ${tw`bg-red-600 border-red-700`};
+                background: var(--jt-btn-danger-hover);
+                border-color: var(--jt-btn-danger-border);
             }
-
-            ${(props) =>
-                props.isSecondary &&
-                css`
-                    &:active:not(:disabled) {
-                        ${tw`bg-red-600 border-red-700`};
-                    }
-                `};
         `};
 
-    ${(props) => props.size === 'xsmall' && tw`px-2 py-1 text-xs`};
-    ${(props) => (!props.size || props.size === 'small') && tw`px-4 py-2`};
-    ${(props) => props.size === 'large' && tw`p-4 text-sm`};
-    ${(props) => props.size === 'xlarge' && tw`p-4 w-full`};
+    /* secondary = outlined; it fills with its colour on hover, like upstream */
+    ${(props) =>
+        props.isSecondary &&
+        props.color === 'red' &&
+        css`
+            &:hover:not(:disabled) {
+                background: var(--jt-btn-danger-bg);
+                border-color: var(--jt-btn-danger-border);
+                color: var(--jt-btn-danger-fg);
+            }
+        `};
 
     ${(props) =>
         props.isSecondary &&
-        css<Props>`
-            ${tw`border-neutral-600 bg-transparent text-neutral-200`};
-
+        (props.color === 'primary' || props.color === 'green') &&
+        css`
             &:hover:not(:disabled) {
-                ${tw`border-neutral-500 text-neutral-100`};
-                ${(props) => props.color === 'red' && tw`bg-red-500 border-red-600 text-red-50`};
-                ${(props) => props.color === 'primary' && tw`bg-primary-500 border-primary-600 text-primary-50`};
-                ${(props) => props.color === 'green' && tw`bg-green-500 border-green-600 text-green-50`};
+                background: var(--jt-btn-primary-bg);
+                border-color: var(--jt-btn-primary-border);
+                color: var(--jt-btn-primary-fg);
             }
+        `};
+
+    ${(props) =>
+        props.size === 'xsmall' &&
+        css`
+            min-height: 30px;
+            padding: 3px 10px;
+            font-size: 12px;
+        `};
+    ${(props) =>
+        props.size === 'large' &&
+        css`
+            min-height: 48px;
+            padding: 0 22px;
+        `};
+    ${(props) =>
+        props.size === 'xlarge' &&
+        css`
+            min-height: 52px;
+            padding: 0 22px;
+            width: 100%;
         `};
 
     &:disabled {

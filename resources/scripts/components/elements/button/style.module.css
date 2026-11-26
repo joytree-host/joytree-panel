@@ -1,27 +1,44 @@
+/* Joytree buttons (see joytree-theme.css for the --jt-btn-* values) */
 .button {
-    @apply px-4 py-2 inline-flex items-center justify-center;
-    @apply rounded text-base font-semibold transition-all duration-100;
-    @apply focus:ring-[3px] focus:ring-offset-2 focus:ring-offset-gray-700 focus:ring-opacity-50;
+    @apply px-4 inline-flex items-center justify-center transition-all duration-100;
+    min-height: 40px;
+    border: 1px solid var(--jt-btn-border);
+    border-radius: 10px;
+    background: var(--jt-btn-bg);
+    color: var(--jt-btn-fg);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+
+    &:hover:not(:disabled) {
+        background: var(--jt-btn-hover-bg);
+        border-color: var(--jt-btn-hover-border);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--jt-btn-primary-bg);
+        outline-offset: 2px;
+    }
 
     /* Sizing Controls */
     &.small {
-        @apply px-4 py-0 h-8 font-normal text-sm focus:ring-2;
+        @apply px-3;
+        min-height: 30px;
+        font-size: 12px;
     }
 
     &.large {
-        @apply px-5 py-3;
+        @apply px-5;
+        min-height: 48px;
     }
 
     &.secondary {
-        @apply text-gray-50 bg-transparent;
-
-        &:disabled {
-            background: transparent !important;
-        }
+        background: transparent;
     }
 
     &:disabled {
         @apply cursor-not-allowed;
+        opacity: 0.55;
     }
 
     &.square {
@@ -34,40 +51,68 @@
 }
 
 .primary {
-    @apply bg-blue-600 text-blue-50;
-    @apply hover:bg-blue-500 active:bg-blue-500 focus:ring-blue-400 focus:ring-opacity-75;
+    background: var(--jt-btn-primary-bg);
+    border-color: var(--jt-btn-primary-border);
+    color: var(--jt-btn-primary-fg);
+    font-weight: 600;
 
-    &.secondary {
-        @apply hover:bg-blue-600 active:bg-blue-600;
+    &:hover:not(:disabled),
+    &.secondary:hover:not(:disabled) {
+        background: var(--jt-btn-primary-hover);
+        border-color: var(--jt-btn-primary-border);
     }
 
-    &:disabled {
-        @apply bg-blue-500/75 text-blue-200/75;
+    &.secondary {
+        background: transparent;
+        color: var(--jt-btn-fg);
+        border-color: var(--jt-btn-border);
+        font-weight: 500;
+
+        &:hover:not(:disabled) {
+            color: var(--jt-btn-primary-fg);
+        }
     }
 }
 
 .text {
-    @apply bg-gray-500 text-gray-50;
-    @apply hover:bg-gray-400 active:bg-gray-400 focus:ring-gray-300 focus:ring-opacity-50;
+    /* neutral outlined button (overrides .primary, which every variant also carries) */
+    background: var(--jt-btn-bg);
+    border-color: var(--jt-btn-border);
+    color: var(--jt-btn-fg);
+    font-weight: 500;
 
-    &.secondary {
-        @apply hover:bg-gray-500 active:bg-gray-500;
+    &:hover:not(:disabled),
+    &.secondary:hover:not(:disabled) {
+        background: var(--jt-btn-hover-bg);
+        border-color: var(--jt-btn-hover-border);
+        color: var(--jt-btn-fg);
     }
 
-    &:disabled {
-        @apply bg-gray-500/75 text-gray-200/75;
+    &.secondary {
+        background: transparent;
     }
 }
 
 .danger {
-    @apply bg-red-600 text-gray-50;
-    @apply hover:bg-red-500 active:bg-red-500 focus:ring-red-400 focus:ring-opacity-75;
+    background: var(--jt-btn-danger-bg);
+    border-color: var(--jt-btn-danger-border);
+    color: var(--jt-btn-danger-fg);
+    font-weight: 600;
 
-    &.secondary {
-        @apply hover:bg-red-600 active:bg-red-600;
+    &:hover:not(:disabled),
+    &.secondary:hover:not(:disabled) {
+        background: var(--jt-btn-danger-hover);
+        border-color: var(--jt-btn-danger-border);
     }
 
-    &:disabled {
-        @apply bg-red-600/75 text-red-50/75;
+    &.secondary {
+        background: transparent;
+        color: var(--jt-btn-fg);
+        border-color: var(--jt-btn-border);
+        font-weight: 500;
+
+        &:hover:not(:disabled) {
+            color: var(--jt-btn-danger-fg);
+        }
     }
 }
