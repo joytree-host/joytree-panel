@@ -14,6 +14,12 @@ import { deepmerge, deepmergeCustom } from 'deepmerge-ts';
 import { theme } from 'twin.macro';
 import { hexToRgba } from '@/lib/helpers';
 
+/** Canvas can't read CSS variables, so resolve a theme colour (e.g. 'gray-700') to a concrete rgb() at chart creation. */
+const themeColor = (name: string): string => {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue(`--jt-${name}`).trim();
+    return raw ? `rgb(${raw.split(/\s+/).join(', ')})` : '#8b949e';
+};
+
 ChartJS.register(LineElement, PointElement, Filler, LinearScale);
 
 const options: ChartOptions<'line'> = {
@@ -45,13 +51,13 @@ const options: ChartOptions<'line'> = {
             type: 'linear',
             grid: {
                 display: true,
-                color: theme('colors.gray.700'),
+                color: themeColor('gray-600'),
                 drawBorder: false,
             },
             ticks: {
                 display: true,
                 count: 3,
-                color: theme('colors.gray.200'),
+                color: themeColor('gray-300'),
                 font: {
                     family: theme('fontFamily.sans'),
                     size: 11,

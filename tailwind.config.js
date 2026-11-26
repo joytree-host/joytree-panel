@@ -1,17 +1,20 @@
 const colors = require('tailwindcss/colors');
 
-const gray = {
-    50: 'hsl(216, 33%, 97%)',
-    100: 'hsl(214, 15%, 91%)',
-    200: 'hsl(210, 16%, 82%)',
-    300: 'hsl(211, 13%, 65%)',
-    400: 'hsl(211, 10%, 53%)',
-    500: 'hsl(211, 12%, 43%)',
-    600: 'hsl(209, 14%, 37%)',
-    700: 'hsl(209, 18%, 30%)',
-    800: 'hsl(209, 20%, 25%)',
-    900: 'hsl(210, 24%, 16%)',
+/*
+ * Joytree theme: every grey and every accent colour is a CSS variable (space separated r g b), defined once in
+ * public/themes/pterodactyl/css/joytree-theme.css for both the light and the dark GitHub style theme. The variables
+ * swap with <html data-theme="light|dark">, so no component needs to know which theme is active.
+ */
+const v = name => ({ opacityVariable, opacityValue }) => {
+    // function form (instead of "<alpha-value>") so twin.macro, which compiles tw`` to CSS objects, resolves it too
+    if (opacityValue !== undefined) return `rgb(var(--jt-${name}) / ${opacityValue})`;
+    if (opacityVariable !== undefined) return `rgb(var(--jt-${name}) / var(${opacityVariable}, 1))`;
+    return `rgb(var(--jt-${name}))`;
 };
+const scale = (prefix, steps) => Object.fromEntries(steps.map(n => [n, v(`${prefix}-${n}`)]));
+
+const gray = scale('gray', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]);
+const accent = scale('accent', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]);
 
 module.exports = {
     content: [
@@ -23,10 +26,11 @@ module.exports = {
                 header: ['"IBM Plex Sans"', '"Roboto"', 'system-ui', 'sans-serif'],
             },
             colors: {
-                black: '#131a20',
+                black: '#010409',
                 // "primary" and "neutral" are deprecated, prefer the use of "blue" and "gray"
                 // in new code.
-                primary: colors.blue,
+                primary: accent,
+                blue: accent,
                 gray: gray,
                 neutral: gray,
                 cyan: colors.cyan,
