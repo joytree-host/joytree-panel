@@ -55,18 +55,18 @@
     color-scheme: light;
     --jt-gray-50: 31 35 40;
     --jt-gray-100: 31 35 40;
-    --jt-gray-200: 66 74 83;
-    --jt-gray-300: 101 109 118;
-    --jt-gray-400: 140 149 159;
-    --jt-gray-500: 208 215 222;
-    --jt-gray-600: 234 238 242;
+    --jt-gray-200: 50 56 63;
+    --jt-gray-300: 87 96 106;
+    --jt-gray-400: 110 119 129;
+    --jt-gray-500: 140 149 159;
+    --jt-gray-600: 208 215 222;
     --jt-gray-700: 246 248 250;
     --jt-gray-800: 255 255 255;
     --jt-gray-900: 246 248 250;
 
-    --jt-accent-50: 4 56 43;
-    --jt-accent-100: 6 78 59;
-    --jt-accent-200: 8 101 72;
+    --jt-accent-50: 255 255 255;
+    --jt-accent-100: 240 253 248;
+    --jt-accent-200: 209 250 229;
     --jt-accent-300: 11 122 86;
     --jt-accent-400: 11 122 86;
     --jt-accent-500: 11 122 86;
@@ -96,17 +96,17 @@
         color-scheme: light;
         --jt-gray-50: 31 35 40;
         --jt-gray-100: 31 35 40;
-        --jt-gray-200: 66 74 83;
-        --jt-gray-300: 101 109 118;
-        --jt-gray-400: 140 149 159;
-        --jt-gray-500: 208 215 222;
-        --jt-gray-600: 234 238 242;
+        --jt-gray-200: 50 56 63;
+        --jt-gray-300: 87 96 106;
+        --jt-gray-400: 110 119 129;
+        --jt-gray-500: 140 149 159;
+        --jt-gray-600: 208 215 222;
         --jt-gray-700: 246 248 250;
         --jt-gray-800: 255 255 255;
         --jt-gray-900: 246 248 250;
-        --jt-accent-50: 4 56 43;
-        --jt-accent-100: 6 78 59;
-        --jt-accent-200: 8 101 72;
+        --jt-accent-50: 255 255 255;
+        --jt-accent-100: 240 253 248;
+        --jt-accent-200: 209 250 229;
         --jt-accent-300: 11 122 86;
         --jt-accent-400: 11 122 86;
         --jt-accent-500: 11 122 86;
@@ -130,6 +130,22 @@
         --jt-shadow: 0 1px 0 rgba(31, 35, 40, .04), 0 8px 24px rgba(140, 149, 159, .2);
     }
 }
+
+/* White cards (login box, dropdown menus) are built with the original grey direction (700 = dark text on white), so inside
+ * them the grey scale is pinned to the dark-theme values whichever theme is active. */
+.jt-keep-scale {
+    --jt-gray-50: 240 246 252; --jt-gray-100: 230 237 243; --jt-gray-200: 201 209 217; --jt-gray-300: 139 148 158;
+    --jt-gray-400: 110 118 129; --jt-gray-500: 72 79 88; --jt-gray-600: 48 54 61; --jt-gray-700: 22 27 34;
+    --jt-gray-800: 13 17 23; --jt-gray-900: 1 4 9;
+}
+:root[data-theme="light"] .jt-keep-scale { border: 1px solid #d0d7de; }
+/* in the dark theme the white login card becomes a GitHub style dark card */
+:root[data-theme="dark"] .jt-keep-scale { background-color: var(--jt-surface) !important; border: 1px solid var(--jt-border); box-shadow: var(--jt-shadow) !important; }
+:root[data-theme="dark"] .jt-keep-scale label { color: var(--jt-text-muted) !important; }
+:root[data-theme="dark"] .jt-keep-scale input:not([type=checkbox]) { background: var(--jt-bg) !important; color: var(--jt-text) !important; border-color: var(--jt-border) !important; }
+:root[data-theme="dark"] .jt-keep-scale input:not([type=checkbox]):focus { border-color: rgb(var(--jt-accent-500)) !important; }
+:root[data-theme="dark"] .jt-keep-scale a { color: var(--jt-text-muted) !important; }
+:root[data-theme="dark"] .jt-keep-scale a:hover { color: var(--jt-text) !important; }
 
 /* ---------- shared ---------- */
 html, body { background: var(--jt-bg); color: var(--jt-text); }
