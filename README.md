@@ -1,92 +1,194 @@
 <p align="center">
-  <a href="https://pterodactyl.io">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
-      <img alt="Pterodactyl" src=".github/assets/logo-light.svg" height="72">
-    </picture>
+  <a href="https://joytree.site">
+    <img alt="Joytree" src="public/themes/pterodactyl/img/joytree-logo.jpg" height="96" style="border-radius:22%">
   </a>
 </p>
 
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/pterodactyl/panel/ci.yaml?label=Tests&style=for-the-badge&branch=1.0-develop)
-![Discord](https://img.shields.io/discord/122900397965705216?label=Discord&logo=Discord&logoColor=white&style=for-the-badge)
-![GitHub Releases](https://img.shields.io/github/downloads/pterodactyl/panel/latest/total?style=for-the-badge)
-![GitHub contributors](https://img.shields.io/github/contributors/pterodactyl/panel?style=for-the-badge)
+# Joytree Panel
 
-# Pterodactyl Panel
+The game-server hosting panel for [Joytree](https://joytree.site): the open-source [Pterodactyl Panel](https://github.com/pterodactyl/panel)
+with the Joytree look (GitHub-style light and dark themes, Joytree logo and buttons) and a one-file installer.
 
-Pterodactyl® is a free, open-source game server management panel built with PHP, React, and Go. Designed with security
-in mind, Pterodactyl runs all game servers in isolated Docker containers while exposing a beautiful and intuitive
-UI to end users.
+Game servers still run in isolated Docker containers through Wings, exactly as in Pterodactyl. Only the look and the
+installation experience are Joytree's.
 
-Stop settling for less. Make game servers a first class citizen on your platform.
+## What is different from upstream
 
-## Pterodactyl v2 Beta is Out!
+| | |
+|---|---|
+| **Theme** | GitHub-style **dark** and **light** themes with the Joytree green accent. A sun/moon button in the top bar switches them; the default follows the visitor's system setting. |
+| **Branding** | Joytree logo on the login and password-reset pages. |
+| **Buttons** | Same buttons as the Joytree dashboard: outlined neutral, solid green primary, solid red danger. |
+| **Admin area** | The `/admin` pages are restyled for both themes as well. |
+| **Installer** | `install.sh` sets up everything on a fresh server and can also update, back up, and remove the panel. |
 
-Pterodactyl v2.0.0-beta.1 is now available! The next major version introduces a modernized tech stack, a redesigned admin area, and an extension SDK built into the panel. It remains 100% free and open source under the MIT license.
+Everything else (servers, nodes, eggs, users, API, permissions) is unchanged Pterodactyl 1.x.
 
-[![Watch: Introducing Pterodactyl v2](.github/assets/v2-video.jpg)](https://www.youtube.com/watch?v=1ER4kv0jVEU)
+## Requirements
 
-- [Get started with v2](https://docs.pterodactyl.io/v2/panel/getting-started)
-- [Upgrade from v1](https://docs.pterodactyl.io/v2/upgrading/upgrading-from-v1)
-- [Release notes](https://github.com/pterodactyl/panel/releases/tag/v2.0.0-beta.1)
+* A fresh **Ubuntu 22.04 / 24.04** or **Debian 11 / 12** server (x86_64 or arm64) with root access
+* **2 GB RAM** or more (the installer adds a 2 GB swap file on smaller machines so the frontend build can finish)
+* A **domain name** whose DNS `A` record already points at the server
+* Ports **80** and **443** open
 
-Development happens on the [`2.0-develop`](https://github.com/pterodactyl/panel/tree/2.0-develop) branch. The v2 branch is currently in beta, while `1.0-develop` remains the current stable release line.
+> Wings (the program that actually runs game servers) can live on the same machine for a small setup, or on separate
+> machines for more capacity. See [Adding a node](#adding-a-node-and-running-game-servers).
 
-![Image](https://cdn.pterodactyl.io/site-assets/pterodactyl_v1_demo.gif)
+## Install
 
-## Documentation
+Log in to the server as root (or use `sudo`), then:
 
-* [Panel Documentation](https://docs.pterodactyl.io/v1/panel/getting-started)
-* [Wings Documentation](https://docs.pterodactyl.io/v1/wings/installing)
-* Or, get additional help [via Discord](https://discord.gg/pterodactyl)
+```bash
+git clone https://github.com/joytree-host/joytree-panel.git
+cd joytree-panel
+sudo bash install.sh install
+```
 
-## Sponsors
+If the repository is private, Git asks for a username and password: use your GitHub username and a personal access
+token as the password.
 
-I would like to extend my sincere thanks to the following sponsors for helping fund Pterodactyl's development.
-[Interested in becoming a sponsor?](https://github.com/sponsors/pterodactyl)
+The installer asks for:
 
-| Company                                                                           | About                                                                                                                                                                                                                                           |
-|-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [**Buildurly**](https://buildurly.com/)                                           | Buildurly is a hardware procurement company. They deliver tailored, enterprise-grade hardware solutions designed around your unique needs. From sourcing to delivery, Buildurly's white-glove service ensures a seamless, worry-free, professional experience.                                                                                                                                          |
-| [**Hosturly**](https://hosturly.com/)                                             | Hosturly is an enterprise hosting provider. They provide cost-effective, high-performance, and reliable services, including VPS, Web, Dedicated, and Colocation.                                                                                |
-| [**indifferent broccoli**](https://indifferentbroccoli.com/)                      | indifferent broccoli is a game server hosting and rental company. With them, you get top-notch computer power for your gaming sessions. They destroy lag, latency, and complexity--letting you focus on the fun stuff.                         |
-| [**Infraly, LLC**](https://infraly.co/)                                           | Infraly is an infrastructure company powering the next generation of online services. Through their brands, Infraly delivers cutting-edge solutions across multiple markets. Their vertically integrated approach provides unmatched performance, scalability, and reliability, giving our customers full control.                                                                                     |
-| [**MineStrator**](https://minestrator.com/)                                       | MineStrator is a game server hosting provider. Looking for the most high-end French hosting company for your Minecraft server? More than 24,000 members on our Discord trust us. Give us a try!                                                |
-| [**Physgun**](https://physgun.com/)                                               | Physgun is a game server hosting provider. Most providers rent rack space and rebrand a panel. At Physgun, they engineer the performance, write the features, and staff the support. Physgun truly is game hosting perfected!                   |
-| [**WISP**](https://wisp.gg/)                                                      | WISP is an industry-leading SaaS platform for game server management, designed for hosting companies, gaming organizations, and enthusiasts. WISP combines modern, intuitive interfaces with powerful tools, making server deployment and administration seamless, scalable, and efficient.                                                                                                                 |
+1. the panel domain (for example `panel.example.com`)
+2. the admin e-mail, username and password (leave the password empty to have a strong one generated)
+3. the name shown in the panel, and the timezone
+4. whether to get a free HTTPS certificate from Let's Encrypt
 
+It then installs and configures PHP 8.3, nginx, MariaDB, Redis, Node 22 and Composer, builds the frontend, creates the
+database and the admin account, and starts the queue worker and scheduler. The build takes a few minutes.
 
-### Supported Games
+When it finishes you will see the panel URL, and every generated credential is saved to
+`/root/joytree-panel-credentials.txt` (readable by root only). **Copy them to a password manager and delete that file.**
 
-Pterodactyl supports a wide variety of games by utilizing Docker containers to isolate each instance. This gives
-you the power to run game servers without bloating machines with a host of additional dependencies.
+You can also run `sudo bash install.sh` with no arguments for a menu.
 
-Some of our core supported games include:
+### Unattended install
 
-* Minecraft — including Paper, Sponge, Bungeecord, Waterfall, and more
-* Rust
-* Terraria
-* Teamspeak
-* Mumble
-* Team Fortress 2
-* Counter Strike: Global Offensive
-* Garry's Mod
-* ARK: Survival Evolved
+Export the answers first and add `JT_YES=1`; anything you leave out is generated or defaulted.
 
-In addition to our standard nest of supported games, our community is constantly pushing the limits of this software
-and there are plenty more games available provided by the community. Some of these games include:
+```bash
+export JT_DOMAIN=panel.example.com
+export JT_EMAIL=admin@example.com
+export JT_ADMIN_USER=admin
+export JT_ADMIN_PASS='choose-a-long-password'
+export JT_APP_NAME="Joytree Hosting"
+export JT_TZ=UTC
+export JT_SSL=yes          # yes = Let's Encrypt, no = plain http
+export JT_YES=1
+sudo -E bash install.sh install
+```
 
-* Factorio
-* San Andreas: MP
-* Pocketmine MP
-* Squad
-* Xonotic
-* Starmade
-* Discord ATLBot, and most other Node.js/Python discord bots
-* [and many more...](https://eggs.pterodactyl.io)
+| Variable | Meaning | Default |
+|---|---|---|
+| `JT_DOMAIN` | Panel domain (required) | asked |
+| `JT_EMAIL` | Admin e-mail, also used for Let's Encrypt | asked |
+| `JT_ADMIN_USER` / `JT_ADMIN_PASS` | First admin account | `admin` / generated |
+| `JT_APP_NAME` | Name shown in the panel | `Joytree Hosting` |
+| `JT_TZ` | Timezone, e.g. `Europe/Berlin` | `UTC` |
+| `JT_SSL` | `yes` or `no` | asked |
+| `JT_YES` | `1` = never prompt | off |
+| `JT_INSTALL_DIR` | Where the panel is installed | `/var/www/joytree-panel` |
+| `JT_REPO`, `JT_BRANCH` | Source when the script is not run from a clone | this repo, `main` |
+| `JT_GIT_TOKEN` | GitHub token for a private repo (only needed when not running from a clone) | none |
 
-## License
+### Using HTTPS
 
-Pterodactyl® Copyright © 2015 - 2022 Dane Everitt and contributors.
+Choose "yes" at the certificate question. This works only when the domain already points at the server and port 80 is
+reachable. If the request fails the panel keeps working over http and the installer prints the command to retry:
 
-Code released under the [MIT License](./LICENSE.md).
+```bash
+sudo certbot --nginx -d panel.example.com
+```
+
+After a successful retry, change `APP_URL` in `/var/www/joytree-panel/.env` to `https://...` and run
+`sudo -u www-data php /var/www/joytree-panel/artisan config:cache`.
+
+## Adding a node and running game servers
+
+A *node* is a machine running Wings. Do this once per machine.
+
+1. In the panel open **Admin → Locations** and create a location, then **Admin → Nodes → Create New**. Use the
+   domain name of the machine as the FQDN and tell the panel whether it uses HTTPS.
+2. On the machine that will run game servers, run:
+
+   ```bash
+   sudo bash install.sh wings
+   ```
+
+   This installs Docker and the Wings daemon, and creates its service. It does not start Wings yet because it needs the
+   configuration from your panel.
+3. In the panel open your node, go to the **Configuration** tab and copy the YAML into
+   `/etc/pterodactyl/config.yml` on that machine (or use the *Auto-Deploy* command shown on the same tab).
+4. Start it: `sudo systemctl start wings`. The node's heart icon in the panel turns green when it connects.
+5. Open the firewall for Wings (**8080**, **2022**) and for the ports of the game servers you will create.
+6. On the node's **Allocation** tab add the IPs and ports that servers may use, then create a server from
+   **Admin → Servers → Create New**.
+
+Databases for game servers: the installer also creates a database user `joytreehost`. Add it under
+**Admin → Database Hosts** (host `127.0.0.1`, port `3306`; the password is in the credentials file).
+
+## Updating
+
+```bash
+cd /var/www/joytree-panel      # or the clone you installed from
+sudo bash install.sh update
+```
+
+This backs up the database and `.env` to `/root/joytree-backups/<timestamp>/`, puts the panel in maintenance mode,
+pulls the latest code, reinstalls dependencies, rebuilds the frontend, runs migrations, restarts the queue worker and
+brings the panel back. To restore, import `database.sql` and copy `.env` back from the backup folder.
+
+## Other commands
+
+| Command | What it does |
+|---|---|
+| `sudo bash install.sh status` | Shows nginx, PHP, MariaDB, Redis, queue, Wings and Docker status, the panel version and URL |
+| `sudo bash install.sh wings` | Installs Docker and Wings on this machine |
+| `sudo bash install.sh uninstall` | Removes the panel files, nginx site, queue service and cron entry. A final database dump is kept in `/root`. You are asked before the database is dropped. Game-server data under `/var/lib/pterodactyl` is never touched. |
+
+## Customising the theme
+
+All colours live in one file: [`public/themes/pterodactyl/css/joytree-theme.css`](public/themes/pterodactyl/css/joytree-theme.css).
+The grey scale, the green accent and the button colours are CSS variables defined once for dark and once for light.
+Edit them there, for example to change the accent colour.
+
+* CSS-only changes in that file take effect after a browser refresh (hard refresh once).
+* Changes to anything under `resources/scripts/` need a frontend rebuild:
+
+  ```bash
+  cd /var/www/joytree-panel
+  yarn install --frozen-lockfile
+  NODE_OPTIONS=--max-old-space-size=2048 yarn run build:production
+  sudo chown -R www-data:www-data /var/www/joytree-panel
+  ```
+
+* The login logo is `public/themes/pterodactyl/img/joytree-logo.jpg`.
+
+## Troubleshooting
+
+| Problem | Where to look |
+|---|---|
+| The installer stopped | Read the last lines on screen, then `/var/log/joytree-panel-install.log`. Fix the cause and run the same command again: the installer is safe to re-run. |
+| `502 Bad Gateway` | `sudo systemctl status php8.3-fpm` and `/var/log/nginx/joytree-panel.error.log` |
+| Page loads but shows an error | `/var/www/joytree-panel/storage/logs/` |
+| Emails, backups or server installs never finish | The queue worker: `sudo systemctl status joytree-queue` and `sudo journalctl -u joytree-queue -n 50` |
+| Scheduled tasks do not run | `sudo crontab -l` must contain the `artisan schedule:run` line |
+| Frontend build runs out of memory | Use a server with 2 GB+ RAM, or add swap, then run the build command above |
+| Node shows a red heart | Wings is not running or cannot reach the panel: `sudo systemctl status wings`, `sudo journalctl -u wings -n 50`, and check ports 8080 and 2022 |
+| Blank or unstyled page after an update | Hard-refresh the browser; then run `sudo -u www-data php artisan view:clear` in the panel folder |
+
+## Security notes
+
+* The credentials file and any backups contain secrets. Keep them private.
+* If you pass `JT_GIT_TOKEN` to install from a private repo, the installer stores it in `/root/.joytree-git-credentials`
+  (root only) so later pulls work. Revoke or replace the token when you no longer need it. Without it, `update` on a
+  private repo asks for your GitHub username and token each time.
+* Keep the server updated (`apt update && apt upgrade`) and run `install.sh update` regularly.
+* To report a security problem in the panel code, see [SECURITY.md](SECURITY.md).
+
+## Credits and license
+
+Joytree Panel is built on [Pterodactyl Panel](https://github.com/pterodactyl/panel) by Dane Everitt and contributors,
+released under the [MIT License](LICENSE.md), which also covers the Joytree changes in this repository. Pterodactyl®
+is a trademark of its owners; this project is not affiliated with or endorsed by them. Upstream documentation for
+panel features, eggs and Wings is at [docs.pterodactyl.io](https://docs.pterodactyl.io/v1/panel/getting-started).
