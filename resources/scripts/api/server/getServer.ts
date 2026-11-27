@@ -61,6 +61,14 @@ export interface Server {
     skipScripts: boolean;
     variables: ServerEggVariable[];
     allocations: Allocation[];
+    appearance: ServerAppearance;
+}
+
+/** Joytree: how a server looks (icon text, #rrggbb accent, URL of the banner image). All optional. */
+export interface ServerAppearance {
+    icon: string | null;
+    accent: string | null;
+    banner: string | null;
 }
 
 export const rawDataToServerObject = ({ attributes: data }: FractalResponseData): Server => ({
@@ -91,6 +99,11 @@ export const rawDataToServerObject = ({ attributes: data }: FractalResponseData)
     allocations: ((data.relationships?.allocations as FractalResponseList | undefined)?.data || []).map(
         rawDataToServerAllocation
     ),
+    appearance: {
+        icon: data.appearance?.icon ?? null,
+        accent: data.appearance?.accent ?? null,
+        banner: data.appearance?.banner ?? null,
+    },
 });
 
 export default (uuid: string): Promise<[Server, string[]]> => {

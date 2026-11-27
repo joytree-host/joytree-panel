@@ -10,6 +10,7 @@ import GreyRowBox from '@/components/elements/GreyRowBox';
 import Spinner from '@/components/elements/Spinner';
 import styled from 'styled-components/macro';
 import isEqual from 'react-fast-compare';
+import { HEX_COLOR, hexToRgb, readableOn } from '@/lib/accent';
 
 // Determines if the current value is in an alarm threshold so we can show it in red rather
 // than the more faded default style.
@@ -91,8 +92,22 @@ export default ({ server, className }: { server: Server; className?: string }) =
     return (
         <StatusIndicatorBox as={Link} to={`/server/${server.id}`} className={className} $status={stats?.status}>
             <div css={tw`flex items-center col-span-12 sm:col-span-5 lg:col-span-6`}>
-                <div className={'icon mr-4'}>
-                    <FontAwesomeIcon icon={faServer} />
+                <div
+                    className={'icon mr-4'}
+                    style={
+                        server.appearance.accent && HEX_COLOR.test(server.appearance.accent)
+                            ? {
+                                  backgroundColor: server.appearance.accent,
+                                  color: readableOn(hexToRgb(server.appearance.accent)),
+                              }
+                            : undefined
+                    }
+                >
+                    {server.appearance.icon ? (
+                        <span css={tw`text-xl leading-none`}>{server.appearance.icon}</span>
+                    ) : (
+                        <FontAwesomeIcon icon={faServer} />
+                    )}
                 </div>
                 <div>
                     <p css={tw`text-lg break-words`}>{server.name}</p>

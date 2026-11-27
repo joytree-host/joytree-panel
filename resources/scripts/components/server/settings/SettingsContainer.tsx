@@ -3,6 +3,7 @@ import TitledGreyBox from '@/components/elements/TitledGreyBox';
 import { ServerContext } from '@/state/server';
 import { useStoreState } from 'easy-peasy';
 import RenameServerBox from '@/components/server/settings/RenameServerBox';
+import AppearanceBox from '@/components/server/appearance/AppearanceBox';
 import FlashMessageRender from '@/components/FlashMessageRender';
 import Can from '@/components/elements/Can';
 import ReinstallServerBox from '@/components/server/settings/ReinstallServerBox';
@@ -74,6 +75,9 @@ export default () => {
                     <Can action={'settings.rename'}>
                         <div css={tw`mb-6 md:mb-10`}>
                             <RenameServerBox />
+                        </div>
+                        <div css={tw`mb-6 md:mb-10`}>
+                            <AppearanceBox />
                         </div>
                     </Can>
                     <Can action={'settings.reinstall'}>
