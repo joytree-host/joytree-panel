@@ -18,6 +18,7 @@ installation experience are Joytree's.
 |---|---|
 | **Theme** | GitHub-style **dark** and **light** themes with the Joytree green accent. A sun/moon button in the top bar switches them; the default follows the visitor's system setting. |
 | **Branding** | Joytree logo on the login and password-reset pages. |
+| **Command palette** | Press **Ctrl K** (⌘ K on Mac) anywhere, or click the search icon. Jump to any server, account page or admin page; inside a server also open its sections, start/restart/stop it, copy its address, jump to files by typing a path like `plugins/ess`, and type `>` followed by a command to send it to the console. |
 | **Buttons** | Same buttons as the Joytree dashboard: outlined neutral, solid green primary, solid red danger. |
 | **Admin area** | The `/admin` pages are restyled for both themes as well. |
 | **Installer** | `install.sh` sets up everything on a fresh server and can also update, back up, and remove the panel. |
