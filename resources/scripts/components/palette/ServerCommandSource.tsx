@@ -36,7 +36,6 @@ interface Props {
 const SECTION_ICONS: Record<string, IconDefinition> = {
     Console: faTerminal,
     Files: faFolder,
-    Store: faStore,
     Databases: faDatabase,
     Schedules: faClock,
     Users: faUsers,
