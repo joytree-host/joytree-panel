@@ -21,7 +21,7 @@ class StoreBrowseRequest extends ClientApiRequest implements ClientPermissionsRe
             'type' => ['sometimes', 'in:plugin,mod,datapack,modpack'],
             'q' => ['sometimes', 'nullable', 'string', 'max:100'],
             'id' => ['sometimes', 'string', 'regex:/^[A-Za-z0-9_.\-]{1,64}$/'],
-            'version' => ['sometimes', 'nullable', 'regex:/^1\.\d{1,2}(\.\d{1,2})?$/'],
+            'version' => ['sometimes', 'nullable', 'regex:/^\d{1,2}\.\d{1,2}(\.\d{1,2})?$/'],
             'loader' => ['sometimes', 'nullable', 'in:paper,spigot,bukkit,purpur,folia,velocity,bungeecord,waterfall,fabric,quilt,forge,neoforge'],
             'sort' => ['sometimes', 'in:relevance,downloads,follows,newest,updated'],
             'page' => ['sometimes', 'integer', 'min:1', 'max:500'],

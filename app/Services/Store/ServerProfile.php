@@ -74,12 +74,12 @@ final class ServerProfile
         return 'unknown';
     }
 
-    /** "1.21.4" stays, "latest", "LATEST" and anything else becomes null. */
+    /** "1.21.4" (or a year style "26.1") stays, "latest" and anything else becomes null. */
     public static function normaliseVersion(string $value): ?string
     {
         $value = trim($value);
 
-        return preg_match('/^1\.\d{1,2}(\.\d{1,2})?$/', $value) ? $value : null;
+        return preg_match('/^\d{1,2}\.\d{1,2}(\.\d{1,2})?$/', $value) ? $value : null;
     }
 
     private static function looksLikeMinecraft(string $haystack, array $variables): bool

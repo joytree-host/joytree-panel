@@ -13,6 +13,7 @@ import AccountApiContainer from '@/components/dashboard/AccountApiContainer';
 import AccountSSHContainer from '@/components/dashboard/ssh/AccountSSHContainer';
 import ActivityLogContainer from '@/components/dashboard/activity/ActivityLogContainer';
 import ServerActivityLogContainer from '@/components/server/ServerActivityLogContainer';
+import StoreContainer from '@/components/server/store/StoreContainer';
 
 // Each of the router files is already code split out appropriately — so
 // all of the items above will only be loaded in when that router is loaded.
@@ -85,6 +86,12 @@ export default {
             permission: 'file.*',
             name: undefined,
             component: FileEditContainer,
+        },
+        {
+            path: '/store',
+            permission: 'file.read',
+            name: 'Store',
+            component: StoreContainer,
         },
         {
             path: '/databases',

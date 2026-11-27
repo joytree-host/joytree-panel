@@ -16,6 +16,7 @@ import {
     faUsers,
     faCogs,
     faPlayCircle,
+    faPuzzlePiece,
 } from '@fortawesome/free-solid-svg-icons';
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { join } from 'pathe';
@@ -35,10 +36,12 @@ interface Props {
 const SECTION_ICONS: Record<string, IconDefinition> = {
     Console: faTerminal,
     Files: faFolder,
+    Store: faStore,
     Databases: faDatabase,
     Schedules: faClock,
     Users: faUsers,
     Backups: faCloudUploadAlt,
+    Store: faPuzzlePiece,
     Network: faNetworkWired,
     Startup: faPlayCircle,
     Settings: faCogs,
@@ -165,7 +168,10 @@ export default ({ open, query, onCommands }: Props) => {
                     group,
                     title: r.name as string,
                     subtitle: `Open ${(r.name as string).toLowerCase()}`,
-                    keywords: 'go open page',
+                    keywords:
+                        r.name === 'Store'
+                            ? 'go open page plugins mods modpacks modrinth spigot install'
+                            : 'go open page',
                     icon: SECTION_ICONS[r.name as string] ?? faFile,
                     run: () => history.push(`${base}${r.path === '/' ? '' : r.path}`),
                 })
