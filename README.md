@@ -21,6 +21,7 @@ installation experience are Joytree's.
 | **Command palette** | Press **Ctrl K** (⌘ K on Mac) anywhere, or click the search icon. Jump to any server, account page or admin page; inside a server also open its sections, start/restart/stop it, copy its address, jump to files by typing a path like `plugins/ess`, and type `>` followed by a command to send it to the console. |
 | **Per-server look** | Under a server's **Settings → Appearance** anyone allowed to rename the server can pick an icon, an accent colour and a banner image. The server's page, buttons and highlights use that colour (in both themes), and the dashboard shows its icon and colour. Needs the database migration, which `install.sh update` runs for you. Banners are stored in `storage/app/private/server-banners`. |
 | **Plugin & modpack store** | A **Store** tab on every server: browse Modrinth (plugins, mods, modpacks, datapacks) and SpigotMC (free plugins) and install with one click. Results are filtered to the server's type (Paper, Fabric, Forge, NeoForge, Quilt, Velocity, BungeeCord) and Minecraft version, required dependencies install automatically, and everything installed can be updated or removed from the **Installed** tab. Modpacks (.mrpack) install in the background through the queue worker (`pteroq`), so it must be running. The panel picks the download address itself and only lets nodes fetch from trusted hosts. Needs the database migration (`install.sh update` runs it) and nodes running Wings with remote file pull. Turn it off with `JOYTREE_STORE_ENABLED=false`. |
+| **Discord integration** | Under a server's **Settings → Discord**: a live status message in a channel (state, uptime, CPU, memory, disk) that updates every minute, plus crash alerts when the server stops or restarts by itself and when it is back. Users can link their Discord account under **Account → Discord** so alerts can mention the server owner. Needs the database migration (`install.sh update` runs it) and the scheduler cron line the installer already adds. See [Discord integration](#discord-integration). |
 | **Plugin & modpack store** | A **Store** tab on every server: browse Modrinth (plugins, mods, datapacks, modpacks) and SpigotMC plugins, filtered to the server's type and Minecraft version, and install with one click. Required dependencies are installed with a mod, re-installing updates it, and the **Installed** tab removes things again. Modpacks (`.mrpack`) install in the background through the queue worker (`pteroq`), which must be running; the pack must match the server's loader and Minecraft version. Needs the database migration (`install.sh update` runs it). Turn it off with `JOYTREE_STORE_ENABLED=false`; settings live in `config/joytree_store.php`. The panel needs outbound HTTPS to `api.modrinth.com`, `api.spiget.org` and the nodes need it to `cdn.modrinth.com` / `api.spiget.org`. |
 | **Buttons** | Same buttons as the Joytree dashboard: outlined neutral, solid green primary, solid red danger. |
 | **Admin area** | The `/admin` pages are restyled for both themes as well. |
@@ -167,6 +168,27 @@ Edit them there, for example to change the accent colour.
   ```
 
 * The login logo is `public/themes/pterodactyl/img/joytree-logo.jpg`.
+
+## Discord integration
+
+**Live status and crash alerts need no setup on the panel.** A server owner (or anyone allowed to rename the server) creates a webhook in Discord (*Channel settings → Integrations → Webhooks*), pastes its URL under the server's **Settings → Discord** and turns on what they want. The panel's scheduler (`p:discord:sync`, every minute) does the rest.
+
+* A stop that someone asked for is not reported: the power buttons, typing `stop` in the console, schedules with a power task, backup restores and reinstalls are all recognised. Alerts are limited to one per server every 5 minutes. After a scheduled power task a real crash can go unreported for up to 10 minutes.
+* A node must fail three checks in a row before it is reported as unreachable.
+* The webhook URL is stored encrypted and is never sent back to the browser. Only `discord.com` webhook URLs are accepted. Messages can never ping `@everyone` or `@here`.
+
+**Linked accounts** (optional) let alerts mention the server owner. Create an application at <https://discord.com/developers/applications>, open **OAuth2**, add the redirect `https://YOUR-PANEL/account/discord/callback`, then add the keys to the panel's `.env` (for a default install `/var/www/joytree-panel/.env`) and clear the config cache:
+
+```
+DISCORD_CLIENT_ID=your-application-id
+DISCORD_CLIENT_SECRET=your-client-secret
+```
+
+```
+sudo -u www-data php /var/www/joytree-panel/artisan config:clear
+```
+
+Only the `identify` scope is requested. Joytree stores your Discord id, name and avatar and nothing else: the access token is revoked as soon as the profile has been read.
 
 ## Troubleshooting
 
