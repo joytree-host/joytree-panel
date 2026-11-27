@@ -264,6 +264,16 @@ class Server extends Model implements Identifiable
     }
 
     /**
+     * Joytree: the icon, accent colour and banner chosen for this server.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\Pterodactyl\Models\ServerAppearance, $this>
+     */
+    public function appearance(): HasOne
+    {
+        return $this->hasOne(ServerAppearance::class);
+    }
+
+    /**
      * Gets all allocations associated with this server.
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany<\Pterodactyl\Models\Allocation, $this>

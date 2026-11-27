@@ -7,6 +7,7 @@ use Pterodactyl\Models\Server;
 use Pterodactyl\Models\Subuser;
 use League\Fractal\Resource\Item;
 use Pterodactyl\Models\Allocation;
+use Pterodactyl\Models\ServerAppearance;
 use Pterodactyl\Models\Permission;
 use Illuminate\Container\Container;
 use Pterodactyl\Models\EggVariable;
@@ -80,6 +81,7 @@ class ServerTransformer extends BaseClientTransformer
             'is_installing' => !$server->isInstalled(),
             'is_transferring' => !is_null($server->transfer),
             'skip_scripts' => $server->skip_scripts,
+            'appearance' => ServerAppearance::toApi($server->appearance, $server->uuid),
         ];
     }
 

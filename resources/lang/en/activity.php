@@ -116,6 +116,9 @@ return [
             'update' => 'Updated the ":action" task for the :name schedule',
             'delete' => 'Deleted a task for the :name schedule',
         ],
+        'appearance' => [
+            'update' => 'Changed the server icon, accent colour or banner',
+        ],
         'settings' => [
             'rename' => 'Renamed the server from :old to :new',
             'description' => 'Changed the server description from :old to :new',

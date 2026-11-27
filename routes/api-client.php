@@ -145,6 +145,13 @@ Route::group([
         Route::put('/variable', [Client\Servers\StartupController::class, 'update']);
     });
 
+    Route::group(['prefix' => '/appearance'], function () {
+        Route::put('/', [Client\Servers\AppearanceController::class, 'update']);
+        Route::get('/banner', [Client\Servers\AppearanceController::class, 'banner']);
+        Route::post('/banner', [Client\Servers\AppearanceController::class, 'uploadBanner']);
+        Route::delete('/banner', [Client\Servers\AppearanceController::class, 'deleteBanner']);
+    });
+
     Route::group(['prefix' => '/settings'], function () {
         Route::post('/rename', [Client\Servers\SettingsController::class, 'rename']);
         Route::post('/reinstall', [Client\Servers\SettingsController::class, 'reinstall']);
