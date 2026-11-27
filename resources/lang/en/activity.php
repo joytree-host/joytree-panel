@@ -119,6 +119,11 @@ return [
         'appearance' => [
             'update' => 'Changed the server icon, accent colour or banner',
         ],
+        'store' => [
+            'install' => 'Installed :title from the :source store',
+            'uninstall' => 'Removed :title (installed from the store)',
+            'modpack' => 'Started installing the :title modpack',
+        ],
         'settings' => [
             'rename' => 'Renamed the server from :old to :new',
             'description' => 'Changed the server description from :old to :new',

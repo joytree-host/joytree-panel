@@ -97,6 +97,15 @@ Route::group([
         Route::get('/upload', Client\Servers\FileUploadController::class);
     });
 
+    Route::group(['prefix' => '/store'], function () {
+        Route::get('/profile', [Client\Servers\StoreController::class, 'profile']);
+        Route::get('/search', [Client\Servers\StoreController::class, 'search'])->middleware('throttle:60,1');
+        Route::get('/versions', [Client\Servers\StoreController::class, 'versions'])->middleware('throttle:60,1');
+        Route::get('/installed', [Client\Servers\StoreController::class, 'installed']);
+        Route::post('/install', [Client\Servers\StoreController::class, 'install'])->middleware('throttle:20,1');
+        Route::delete('/installed/{install}', [Client\Servers\StoreController::class, 'uninstall'])->whereNumber('install');
+    });
+
     Route::group(['prefix' => '/schedules'], function () {
         Route::get('/', [Client\Servers\ScheduleController::class, 'index']);
         Route::middleware([ResourceLimit::Schedule->middleware()])

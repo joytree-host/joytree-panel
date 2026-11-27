@@ -274,6 +274,16 @@ class Server extends Model implements Identifiable
     }
 
     /**
+     * Joytree: everything installed from the plugin & modpack store.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\Pterodactyl\Models\ServerStoreInstall, $this>
+     */
+    public function storeInstalls(): HasMany
+    {
+        return $this->hasMany(ServerStoreInstall::class);
+    }
+
+    /**
      * Gets all allocations associated with this server.
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany<\Pterodactyl\Models\Allocation, $this>
