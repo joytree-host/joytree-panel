@@ -13,6 +13,7 @@ use Pterodactyl\Contracts\Models\Identifiable;
 use Pterodactyl\Models\Traits\HasAccessTokens;
 use Illuminate\Auth\Passwords\CanResetPassword;
 use Pterodactyl\Traits\Helpers\AvailableLanguages;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\Access\Authorizable;
 use Pterodactyl\Models\Traits\HasRealtimeIdentifier;
@@ -259,6 +260,16 @@ class User extends Model implements
     public function recoveryTokens(): HasMany
     {
         return $this->hasMany(RecoveryToken::class);
+    }
+
+    /**
+     * Joytree: the Discord account this user has linked, if any.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\Pterodactyl\Models\DiscordAccount, $this>
+     */
+    public function discordAccount(): HasOne
+    {
+        return $this->hasOne(DiscordAccount::class);
     }
 
     /**

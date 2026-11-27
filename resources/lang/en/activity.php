@@ -32,6 +32,10 @@ return [
             'create' => 'Created new API key :identifier',
             'delete' => 'Deleted API key :identifier',
         ],
+        'discord' => [
+            'link' => 'Linked the Discord account :username',
+            'unlink' => 'Unlinked the Discord account',
+        ],
         'ssh-key' => [
             'create' => 'Added SSH key :fingerprint to account',
             'delete' => 'Removed SSH key :fingerprint from account',
@@ -123,6 +127,11 @@ return [
             'install' => 'Installed :title from the :source store',
             'uninstall' => 'Removed :title (installed from the store)',
             'modpack' => 'Started installing the :title modpack',
+        ],
+        'discord' => [
+            'update' => 'Changed the Discord status message and crash alert settings',
+            'test' => 'Sent a test message to the Discord channel',
+            'delete' => 'Removed the Discord integration',
         ],
         'settings' => [
             'rename' => 'Renamed the server from :old to :new',

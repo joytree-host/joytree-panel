@@ -33,4 +33,20 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Discord (Joytree)
+    |--------------------------------------------------------------------------
+    |
+    | Only needed for "Link Discord account". Create an application at
+    | https://discord.com/developers/applications, add the redirect URL
+    | <APP_URL>/account/discord/callback under OAuth2 and copy the two values.
+    | The live status and crash alert features use channel webhooks and need none of this.
+    |
+    */
+    'discord' => [
+        'client_id' => env('DISCORD_CLIENT_ID'),
+        'client_secret' => env('DISCORD_CLIENT_SECRET'),
+    ],
 ];

@@ -9,6 +9,10 @@ Route::get('/account', [Base\IndexController::class, 'index'])
     ->withoutMiddleware(RequireTwoFactorAuthentication::class)
     ->name('account');
 
+Route::get('/account/discord/callback', Base\DiscordCallbackController::class)
+    ->middleware('throttle:20,1')
+    ->name('account.discord.callback');
+
 Route::get('/locales/locale.json', Base\LocaleController::class)
     ->withoutMiddleware(['auth', RequireTwoFactorAuthentication::class])
     ->where('namespace', '.*');

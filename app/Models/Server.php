@@ -284,6 +284,16 @@ class Server extends Model implements Identifiable
     }
 
     /**
+     * Joytree: Discord webhook, status embed and crash alert settings.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne<\Pterodactyl\Models\ServerDiscordSetting, $this>
+     */
+    public function discordSettings(): HasOne
+    {
+        return $this->hasOne(ServerDiscordSetting::class);
+    }
+
+    /**
      * Gets all allocations associated with this server.
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany<\Pterodactyl\Models\Allocation, $this>

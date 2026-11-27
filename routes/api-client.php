@@ -33,6 +33,12 @@ Route::prefix('/account')->middleware(AccountSubject::class)->group(function () 
         ->name('api:client.account.update-email');
     Route::put('/password', [Client\AccountController::class, 'updatePassword'])->name('api:client.account.update-password');
 
+    Route::prefix('/discord')->group(function () {
+        Route::get('/', [Client\DiscordAccountController::class, 'index']);
+        Route::post('/link', [Client\DiscordAccountController::class, 'link'])->middleware('throttle:10,1');
+        Route::delete('/', [Client\DiscordAccountController::class, 'destroy']);
+    });
+
     Route::get('/activity', Client\ActivityLogController::class)->name('api:client.account.activity');
 
     Route::get('/api-keys', [Client\ApiKeyController::class, 'index']);
@@ -159,6 +165,13 @@ Route::group([
         Route::get('/banner', [Client\Servers\AppearanceController::class, 'banner']);
         Route::post('/banner', [Client\Servers\AppearanceController::class, 'uploadBanner']);
         Route::delete('/banner', [Client\Servers\AppearanceController::class, 'deleteBanner']);
+    });
+
+    Route::group(['prefix' => '/discord'], function () {
+        Route::get('/', [Client\Servers\DiscordController::class, 'show']);
+        Route::put('/', [Client\Servers\DiscordController::class, 'update']);
+        Route::post('/test', [Client\Servers\DiscordController::class, 'test'])->middleware('throttle:6,1');
+        Route::delete('/', [Client\Servers\DiscordController::class, 'destroy']);
     });
 
     Route::group(['prefix' => '/settings'], function () {
