@@ -78,6 +78,21 @@ Route::group(['prefix' => 'settings'], function () {
 
 /*
 |--------------------------------------------------------------------------
+| Joytree Coins Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/coins
+|
+*/
+Route::group(['prefix' => 'coins'], function () {
+    Route::get('/', [Admin\CoinController::class, 'index'])->name('admin.coins');
+    Route::get('/user/{user:id}', [Admin\CoinController::class, 'user'])->name('admin.coins.user');
+
+    Route::post('/adjust', [Admin\CoinController::class, 'adjust'])->name('admin.coins.adjust');
+});
+
+/*
+|--------------------------------------------------------------------------
 | User Controller Routes
 |--------------------------------------------------------------------------
 |

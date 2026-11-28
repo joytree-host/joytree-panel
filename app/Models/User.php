@@ -37,6 +37,7 @@ use Pterodactyl\Notifications\SendPasswordReset as ResetPasswordNotification;
  * @property string $password
  * @property string|null $remember_token
  * @property string $language
+ * @property int $coins
  * @property bool $root_admin
  * @property bool $use_totp
  * @property string|null $totp_secret
@@ -145,6 +146,8 @@ class User extends Model implements
         'use_totp' => 'boolean',
         'gravatar' => 'boolean',
         'totp_authenticated_at' => 'datetime',
+        // Joytree: not in $fillable on purpose, only CoinService changes it.
+        'coins' => 'integer',
     ];
 
     /**
@@ -161,6 +164,7 @@ class User extends Model implements
         'language' => 'en',
         'use_totp' => false,
         'totp_secret' => null,
+        'coins' => 0,
     ];
 
     /**
@@ -233,6 +237,24 @@ class User extends Model implements
     public function getNameAttribute(): string
     {
         return trim($this->name_first . ' ' . $this->name_last);
+    }
+
+    /**
+     * Joytree: the coin ledger of this user, newest first.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\Pterodactyl\Models\CoinTransaction, $this>
+     */
+    public function coinTransactions(): HasMany
+    {
+        return $this->hasMany(CoinTransaction::class)->orderByDesc('id');
+    }
+
+    /**
+     * Whether the email on this account is the made-up one that signup creates. Nothing is ever sent to those.
+     */
+    public function hasPlaceholderEmail(): bool
+    {
+        return str_ends_with(mb_strtolower($this->email), '@' . config('joytree_coins.placeholder_email_domain'));
     }
 
     /**
