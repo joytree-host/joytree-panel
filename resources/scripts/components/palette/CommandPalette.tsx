@@ -8,6 +8,7 @@ import {
     faHistory,
     faKey,
     faLayerGroup,
+    faRobot,
     faSearch,
     faServer,
     faSignOutAlt,
@@ -116,6 +117,14 @@ export default () => {
                 keywords: 'home servers list',
                 icon: faLayerGroup,
                 run: go('/'),
+            },
+            {
+                id: 'go-bots',
+                group: 'Go to',
+                title: 'Bot Hub',
+                keywords: 'deploy bot telegram whatsapp discord github',
+                icon: faRobot,
+                run: go('/bots'),
             },
             {
                 id: 'go-account',

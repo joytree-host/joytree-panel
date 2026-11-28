@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCogs, faLayerGroup, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
+import { faCogs, faLayerGroup, faRobot, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
 import { useStoreState } from 'easy-peasy';
 import { ApplicationStore } from '@/state';
 import CommandPalette from '@/components/palette/CommandPalette';
@@ -18,7 +18,13 @@ const RightNavigation = styled.div`
     & > a,
     & > button,
     & > .navigation-link {
-        ${tw`flex items-center h-full no-underline text-neutral-300 px-6 cursor-pointer transition-all duration-150`};
+        ${tw`flex items-center h-full no-underline text-neutral-300 cursor-pointer transition-all duration-150`};
+        padding: 0 1.5rem;
+
+        /* phones: there are many icons, so they sit closer together */
+        @media (max-width: 640px) {
+            padding: 0 0.7rem;
+        }
 
         &:active,
         &:hover {
@@ -53,11 +59,18 @@ export default () => {
                 <div id={'logo'} className={'flex-1'}>
                     <Link
                         to={'/'}
+                        aria-label={name}
                         className={
-                            'text-2xl font-header font-medium px-4 no-underline text-neutral-200 hover:text-neutral-100 transition-colors duration-150'
+                            'flex items-center text-2xl font-header font-medium px-3 sm:px-4 no-underline text-neutral-200 hover:text-neutral-100 transition-colors duration-150'
                         }
                     >
-                        {name}
+                        {/* phones have no room for the name next to all the icons, so they get the logo */}
+                        <img
+                            src={'/themes/pterodactyl/img/joytree-logo.jpg'}
+                            alt={''}
+                            className={'h-8 w-8 rounded-lg sm:hidden'}
+                        />
+                        <span className={'hidden sm:inline'}>{name}</span>
                     </Link>
                 </div>
                 <RightNavigation className={'flex h-full items-center justify-center'}>
@@ -65,6 +78,11 @@ export default () => {
                     <Tooltip placement={'bottom'} content={'Dashboard'}>
                         <NavLink to={'/'} exact>
                             <FontAwesomeIcon icon={faLayerGroup} />
+                        </NavLink>
+                    </Tooltip>
+                    <Tooltip placement={'bottom'} content={'Bot Hub'}>
+                        <NavLink to={'/bots'}>
+                            <FontAwesomeIcon icon={faRobot} />
                         </NavLink>
                     </Tooltip>
                     {rootAdmin && (

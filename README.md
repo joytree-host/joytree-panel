@@ -23,6 +23,7 @@ installation experience are Joytree's.
 | **Plugin & modpack store** | A **Store** tab on every server: browse Modrinth (plugins, mods, modpacks, datapacks) and SpigotMC (free plugins) and install with one click. Results are filtered to the server's type (Paper, Fabric, Forge, NeoForge, Quilt, Velocity, BungeeCord) and Minecraft version, required dependencies install automatically, and everything installed can be updated or removed from the **Installed** tab. Modpacks (.mrpack) install in the background through the queue worker (`pteroq`), so it must be running. The panel picks the download address itself and only lets nodes fetch from trusted hosts. Needs the database migration (`install.sh update` runs it) and nodes running Wings with remote file pull. Turn it off with `JOYTREE_STORE_ENABLED=false`. |
 | **Discord integration** | Under a server's **Settings → Discord**: a live status message in a channel (state, uptime, CPU, memory, disk) that updates every minute, plus crash alerts when the server stops or restarts by itself and when it is back. Users can link their Discord account under **Account → Discord** so alerts can mention the server owner. Needs the database migration (`install.sh update` runs it) and the scheduler cron line the installer already adds. See [Discord integration](#discord-integration). |
 | **Plugin & modpack store** | A **Store** tab on every server: browse Modrinth (plugins, mods, datapacks, modpacks) and SpigotMC plugins, filtered to the server's type and Minecraft version, and install with one click. Required dependencies are installed with a mod, re-installing updates it, and the **Installed** tab removes things again. Modpacks (`.mrpack`) install in the background through the queue worker (`pteroq`), which must be running; the pack must match the server's loader and Minecraft version. Needs the database migration (`install.sh update` runs it). Turn it off with `JOYTREE_STORE_ENABLED=false`; settings live in `config/joytree_store.php`. The panel needs outbound HTTPS to `api.modrinth.com`, `api.spiget.org` and the nodes need it to `cdn.modrinth.com` / `api.spiget.org`. |
+| **Bot Hub** | A search bar (dashboard and the robot icon in the top bar) that finds Telegram, WhatsApp and Discord bots on GitHub through their topics, and deploys one to a new server in a click. See [Bot Hub](#bot-hub-search-and-deploy-bots-from-github). |
 | **Buttons** | Same buttons as the Joytree dashboard: outlined neutral, solid green primary, solid red danger. |
 | **Admin area** | The `/admin` pages are restyled for both themes as well. |
 | **Installer** | `install.sh` sets up everything on a fresh server and can also update, back up, and remove the panel. |
@@ -107,6 +108,59 @@ sudo certbot --nginx -d panel.example.com
 
 After a successful retry, change `APP_URL` in `/var/www/joytree-panel/.env` to `https://...` and run
 `sudo -u www-data php /var/www/joytree-panel/artisan config:cache`.
+
+## Bot Hub: search and deploy bots from GitHub
+
+The **Bot Hub** (robot icon in the top bar, a search box on the dashboard, or <kbd>Ctrl K</kbd> → "Bot Hub") searches GitHub
+repositories tagged `telegram-bot`, `whatsapp-bot` or `discord-bot`, with filters for platform, language and sort order, and
+lets a user deploy a bot to a new server.
+
+**Searching works out of the box.** Results are cached for 10 minutes and shared between visitors. GitHub allows 10 searches a
+minute without a token (and "All platforms" uses three), so for a busy site create a token at
+<https://github.com/settings/personal-access-tokens> with **no permissions** (public read only) and set it:
+
+```env
+JOYTREE_BOTS_GITHUB_TOKEN=github_pat_xxxxxxxx
+```
+
+**Deploying is off until you set it up**, because it creates real servers on your nodes:
+
+1. Import an egg that can run code straight from a Git repository for each language you want to offer. The community
+   *Generic Node.js* and *Generic Python* eggs from [parkervcp/eggs](https://github.com/parkervcp/eggs) do this. In
+   **Admin → Nests → Import Egg**.
+2. Note each egg's id (open the egg; it is in the address bar) and add to `/var/www/joytree-panel/.env`:
+
+   ```env
+   JOYTREE_BOTS_DEPLOY=true
+   JOYTREE_BOTS_NODE_EGG=12
+   JOYTREE_BOTS_PYTHON_EGG=13
+   # optional
+   JOYTREE_BOTS_LOCATIONS=1,2        # Admin → Locations ids bots may be placed in (empty = all)
+   JOYTREE_BOTS_MEMORY=512           # MB per bot
+   JOYTREE_BOTS_DISK=1024            # MB per bot
+   JOYTREE_BOTS_CPU=50               # percent of one core, 0 = unlimited
+   JOYTREE_BOTS_MAX_PER_USER=2       # bots one person can have at once
+   ```
+
+3. Make sure the nodes in those locations have free allocations (ports), then run
+   `sudo -u www-data php artisan config:cache`.
+
+Each deployed bot is a normal server owned by the person who deployed it, with the `GIT_ADDRESS`, branch and start-file
+variables of the egg filled in and started automatically. The names of those variables are the defaults of the community
+eggs; if your egg uses different names, change them in [`config/joytree_bots.php`](config/joytree_bots.php) (for example
+`JOYTREE_BOTS_NODE_VAR_REPO=REPO_URL`). Environment variables entered in the deploy dialog (such as a bot token) are passed
+to the egg's custom environment variable (`CUSTOM_ENVIRONMENT_VARIABLES` by default); if your egg has none, the dialog
+tells people to add a `.env` file instead.
+
+Things to know:
+
+* **GitHub topics are not a quality filter.** Besides real bots, the topics also contain libraries (such as discord.js),
+  templates and lists. The deploy dialog warns that the code runs on your servers; decide whether that is acceptable for
+  your site, and keep the per-user limit and resource limits low.
+* Only JavaScript/TypeScript and Python repositories can be deployed. Archived and very large repositories are refused.
+* The panel re-checks the repository with GitHub when deploying and builds the clone address itself; the browser cannot
+  point a deployment at any other address.
+
 
 ## Adding a node and running game servers
 
