@@ -28,6 +28,9 @@ return [
             'email-changed' => 'Changed email from :old to :new',
             'password-changed' => 'Changed password',
         ],
+        'bothub' => [
+            'deploy' => 'Deployed the GitHub bot :repo',
+        ],
         'api-key' => [
             'create' => 'Created new API key :identifier',
             'delete' => 'Deleted API key :identifier',

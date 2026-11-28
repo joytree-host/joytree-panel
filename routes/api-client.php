@@ -20,6 +20,12 @@ use Pterodactyl\Http\Middleware\Api\Client\Server\AuthenticateServerAccess;
 Route::get('/', [Client\ClientController::class, 'index'])->name('api:client.index');
 Route::get('/permissions', [Client\ClientController::class, 'permissions']);
 
+Route::prefix('/bots')->group(function () {
+    Route::get('/', [Client\BotHubController::class, 'index']);
+    Route::get('/search', [Client\BotHubController::class, 'search'])->middleware('throttle:40,1');
+    Route::post('/deploy', [Client\BotHubController::class, 'deploy'])->middleware('throttle:5,10');
+});
+
 Route::prefix('/account')->middleware(AccountSubject::class)->group(function () {
     Route::prefix('/')->withoutMiddleware(RequireTwoFactorAuthentication::class)->group(function () {
         Route::get('/', [Client\AccountController::class, 'index'])->name('api:client.account');
