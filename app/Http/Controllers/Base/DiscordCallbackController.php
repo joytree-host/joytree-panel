@@ -10,7 +10,7 @@ use Pterodactyl\Http\Controllers\Controller;
 use Pterodactyl\Services\Discord\DiscordOAuthService;
 
 /**
- * Joytree: where Discord sends the browser back to after the user approved (or refused) the link.
+ * JOYTREE: where Discord sends the browser back to after the user approved (or refused) the link.
  */
 class DiscordCallbackController extends Controller
 {

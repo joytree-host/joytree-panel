@@ -9,7 +9,7 @@ use Pterodactyl\Facades\Activity;
 use Pterodactyl\Services\Discord\DiscordOAuthService;
 
 /**
- * Joytree: lets a user link or unlink their Discord account.
+ * JOYTREE: lets a user link or unlink their Discord account.
  */
 class DiscordAccountController extends ClientApiController
 {

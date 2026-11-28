@@ -5,7 +5,7 @@ namespace Pterodactyl\Models;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Joytree: Discord webhook, live status embed and crash alert settings of one server.
+ * JOYTREE: Discord webhook, live status embed and crash alert settings of one server.
  *
  * @property int $id
  * @property int $server_id

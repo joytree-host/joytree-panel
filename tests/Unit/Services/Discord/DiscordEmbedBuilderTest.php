@@ -75,6 +75,18 @@ class DiscordEmbedBuilderTest extends TestCase
         $this->assertStringContainsString('2m', $embed['description']);
     }
 
+    public function testTheBrandComesFromThePanelNameAndDefaultsToJoytree(): void
+    {
+        $default = DiscordEmbedBuilder::status(['name' => 'S', 'state' => 'offline'], $this->now);
+        $this->assertSame('JOYTREE', $default['username']);
+        $this->assertStringStartsWith('JOYTREE ·', $default['embeds'][0]['footer']['text']);
+        $this->assertSame('✅ JOYTREE is connected', DiscordEmbedBuilder::test($this->now)['embeds'][0]['title']);
+
+        $custom = DiscordEmbedBuilder::alert(['name' => 'S'], CrashDetector::CRASHED, $this->now, [], 'My *Host*');
+        $this->assertSame('My Host', $custom['username']);
+        $this->assertStringStartsWith('My Host ·', $custom['embeds'][0]['footer']['text']);
+    }
+
     public function testMentionsAreBuiltFromIdsOnly(): void
     {
         $this->assertNull(DiscordEmbedBuilder::mentions([], null));

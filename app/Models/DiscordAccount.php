@@ -5,7 +5,7 @@ namespace Pterodactyl\Models;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Joytree: the Discord account a panel user has linked.
+ * JOYTREE: the Discord account a panel user has linked.
  *
  * @property int $id
  * @property int $user_id

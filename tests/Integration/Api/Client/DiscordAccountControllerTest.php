@@ -45,6 +45,9 @@ class DiscordAccountControllerTest extends ClientApiIntegrationTestCase
 
     public function testStatusWhenNothingIsConfiguredOrLinked(): void
     {
+        // independent of whatever keys the machine running the tests has in its .env
+        config()->set('services.discord.client_id', null);
+        config()->set('services.discord.client_secret', null);
         $user = User::factory()->create();
 
         $this->actingAs($user)->getJson('/api/client/account/discord')

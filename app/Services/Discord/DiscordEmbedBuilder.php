@@ -6,11 +6,14 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 
 /**
- * Joytree: builds the Discord messages. Pure functions, nothing here touches the database or the network.
+ * JOYTREE: builds the Discord messages. Pure functions, nothing here touches the database or the network.
  * The colours are the GitHub status palette so the embeds match the panel.
  */
 class DiscordEmbedBuilder
 {
+    /** Used when no panel name is passed in; the panel passes its configured name (APP_NAME). */
+    public const BRAND = 'JOYTREE';
+
     public const COLOURS = [
         'running' => 0x3FB950,
         'starting' => 0xD29922,
@@ -40,7 +43,7 @@ class DiscordEmbedBuilder
      *
      * @return array<string, mixed> a Discord webhook payload
      */
-    public static function status(array $server, CarbonInterface $now): array
+    public static function status(array $server, CarbonInterface $now, string $brand = self::BRAND): array
     {
         $state = $server['state'];
         $fields = [['name' => 'Status', 'value' => self::LABELS[$state] ?? Str::headline($state), 'inline' => true]];
@@ -64,12 +67,13 @@ class DiscordEmbedBuilder
         }
 
         return [
+            'username' => self::plain($brand, 80),
             'embeds' => [[
                 'title' => self::title($server),
                 'url' => $server['panel_url'] ?? null,
                 'color' => self::COLOURS[$state] ?? 0x6E7681,
                 'fields' => $fields,
-                'footer' => ['text' => 'Joytree Panel · live status, refreshed every minute'],
+                'footer' => ['text' => self::plain($brand, 60) . ' · live status, refreshed every minute'],
                 'timestamp' => $now->toIso8601String(),
             ]],
         ];
@@ -82,7 +86,7 @@ class DiscordEmbedBuilder
      *
      * @return array<string, mixed>
      */
-    public static function alert(array $server, string $kind, CarbonInterface $now, array $options = []): array
+    public static function alert(array $server, string $kind, CarbonInterface $now, array $options = [], string $brand = self::BRAND): array
     {
         [$heading, $text, $colour] = match ($kind) {
             CrashDetector::CRASHED => ['🚨 Server stopped unexpectedly', 'The server went offline and nobody asked it to. Check the console for the reason.', 0xF85149],
@@ -97,12 +101,13 @@ class DiscordEmbedBuilder
         }
 
         $payload = [
+            'username' => self::plain($brand, 80),
             'embeds' => [[
                 'title' => $heading,
                 'description' => '**' . self::title($server) . "**\n" . $text,
                 'url' => $server['panel_url'] ?? null,
                 'color' => $colour,
-                'footer' => ['text' => 'Joytree Panel · crash alerts'],
+                'footer' => ['text' => self::plain($brand, 60) . ' · crash alerts'],
                 'timestamp' => $now->toIso8601String(),
             ]],
             'allowed_mentions' => [
@@ -121,11 +126,12 @@ class DiscordEmbedBuilder
     /**
      * @return array<string, mixed>
      */
-    public static function test(CarbonInterface $now): array
+    public static function test(CarbonInterface $now, string $brand = self::BRAND): array
     {
         return [
+            'username' => self::plain($brand, 80),
             'embeds' => [[
-                'title' => '✅ Joytree is connected',
+                'title' => '✅ ' . self::plain($brand, 60) . ' is connected',
                 'description' => 'This channel will receive the live status and crash alerts of the server you linked it to.',
                 'color' => 0x3FB950,
                 'timestamp' => $now->toIso8601String(),

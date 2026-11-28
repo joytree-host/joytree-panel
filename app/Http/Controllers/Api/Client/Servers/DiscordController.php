@@ -18,7 +18,7 @@ use Pterodactyl\Http\Requests\Api\Client\Servers\Discord\ManageDiscordRequest;
 use Pterodactyl\Http\Requests\Api\Client\Servers\Discord\UpdateDiscordRequest;
 
 /**
- * Joytree: Discord live status embed and crash alert settings of a server.
+ * JOYTREE: Discord live status embed and crash alert settings of a server.
  */
 class DiscordController extends ClientApiController
 {
@@ -88,7 +88,7 @@ class DiscordController extends ClientApiController
         }
 
         try {
-            $this->webhook->send($url, DiscordEmbedBuilder::test(CarbonImmutable::now()));
+            $this->webhook->send($url, DiscordEmbedBuilder::test(CarbonImmutable::now(), (string) config('app.name')));
         } catch (DiscordWebhookException $exception) {
             throw new DisplayException($exception->webhookIsGone() ? 'Discord says this webhook no longer exists. Create a new one in the channel settings.' : 'Discord did not accept the message (' . $exception->getMessage() . ')');
         }

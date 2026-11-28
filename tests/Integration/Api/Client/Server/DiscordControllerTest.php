@@ -119,7 +119,7 @@ class DiscordControllerTest extends ClientApiIntegrationTestCase
 
         ServerDiscordSetting::query()->create(['server_id' => $server->id, 'webhook_url' => self::URL]);
         $this->actingAs($user)->postJson("/api/client/servers/$server->uuid/discord/test")->assertNoContent();
-        Http::assertSent(fn (Request $r) => str_contains($r->url(), '/webhooks/123456789012345678/') && $r['embeds'][0]['title'] === '✅ Joytree is connected');
+        Http::assertSent(fn (Request $r) => str_contains($r->url(), '/webhooks/123456789012345678/') && $r['embeds'][0]['title'] === '✅ JOYTREE is connected');
     }
 
     public function testTestMessageExplainsADeletedWebhook(): void

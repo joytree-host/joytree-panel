@@ -13,7 +13,7 @@
 #
 #  Unattended install: export any of these first (all optional, missing ones are asked for)
 #    JT_DOMAIN=panel.example.com   JT_EMAIL=admin@example.com   JT_ADMIN_USER=admin   JT_ADMIN_PASS='...'
-#    JT_APP_NAME="Joytree Hosting" JT_TZ=UTC   JT_SSL=yes|no   JT_YES=1
+#    JT_APP_NAME="JOYTREE" JT_TZ=UTC   JT_SSL=yes|no   JT_YES=1
 #  Source (only when this script is NOT run from inside a checkout of the repo):
 #    JT_REPO=https://github.com/joytree-host/joytree-panel.git   JT_BRANCH=main   JT_GIT_TOKEN=<token for a private repo>
 # =============================================================================
@@ -318,7 +318,7 @@ cmd_install() {
   ask JT_ADMIN_USER "Admin username" "admin"
   GENERATED_ADMIN_PASS=0
   ask_secret JT_ADMIN_PASS "Admin password (min 8 characters)"
-  ask JT_APP_NAME "Panel name shown in the UI" "Joytree Hosting"
+  ask JT_APP_NAME "Panel name shown in the UI" "JOYTREE"
   ask JT_TZ "Timezone (e.g. UTC, Europe/Berlin)" "UTC"
   if [[ -z "${JT_SSL:-}" ]]; then
     if [[ "$JT_DOMAIN" =~ ^[0-9.]+$ ]]; then JT_SSL=no; elif confirm "Get a free HTTPS certificate from Let's Encrypt now?"; then JT_SSL=yes; else JT_SSL=no; fi

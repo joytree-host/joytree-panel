@@ -7,7 +7,7 @@ use Pterodactyl\Models\ServerDiscordSetting;
 use Pterodactyl\Services\Discord\DiscordSyncService;
 
 /**
- * Joytree: refreshes every live status embed and sends crash alerts. Runs every minute from the scheduler.
+ * JOYTREE: refreshes every live status embed and sends crash alerts. Runs every minute from the scheduler.
  */
 class SyncDiscordCommand extends Command
 {

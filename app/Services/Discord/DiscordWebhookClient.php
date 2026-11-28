@@ -8,7 +8,7 @@ use Illuminate\Http\Client\Factory as HttpFactory;
 use Pterodactyl\Exceptions\Service\Discord\DiscordWebhookException;
 
 /**
- * Joytree: talks to a Discord webhook. Everything a user can influence is locked down:
+ * JOYTREE: talks to a Discord webhook. Everything a user can influence is locked down:
  * only https://discord.com/api/webhooks/<id>/<token> style URLs are ever called (no redirects),
  * and no message can ping anyone that was not explicitly allowed.
  */
@@ -85,7 +85,7 @@ class DiscordWebhookClient
             'users' => array_values(array_filter($allowed['users'] ?? [], fn ($id) => preg_match('/^\d{15,25}$/', (string) $id))),
             'roles' => array_values(array_filter($allowed['roles'] ?? [], fn ($id) => preg_match('/^\d{15,25}$/', (string) $id))),
         ];
-        $payload['username'] = $payload['username'] ?? 'Joytree';
+        $payload['username'] = $payload['username'] ?? 'JOYTREE';
 
         return $payload;
     }

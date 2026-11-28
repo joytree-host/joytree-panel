@@ -10,7 +10,7 @@ use Pterodactyl\Exceptions\DisplayException;
 use Illuminate\Http\Client\Factory as HttpFactory;
 
 /**
- * Joytree: links a panel user to a Discord account with the standard OAuth2 code flow.
+ * JOYTREE: links a panel user to a Discord account with the standard OAuth2 code flow.
  * Only the "identify" scope is requested and the access token is revoked as soon as the profile has been read.
  */
 class DiscordOAuthService

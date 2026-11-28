@@ -91,7 +91,7 @@ export default () => {
                     ) : (
                         <div>
                             <p css={tw`text-sm text-neutral-300 mb-4`}>
-                                Link your Discord account so server crash alerts can mention you. Joytree only reads
+                                Link your Discord account so server crash alerts can mention you. This panel only reads
                                 your public Discord name and avatar, and never gets access to your messages or servers.
                             </p>
                             <Button type={'button'} disabled={busy} onClick={link}>

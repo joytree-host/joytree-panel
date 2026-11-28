@@ -3,7 +3,7 @@
 namespace Pterodactyl\Services\Discord;
 
 /**
- * Joytree: decides, from two consecutive looks at a server, whether something worth an alert happened.
+ * JOYTREE: decides, from two consecutive looks at a server, whether something worth an alert happened.
  * Pure logic with no database or network access so every rule can be unit tested.
  */
 class CrashDetector

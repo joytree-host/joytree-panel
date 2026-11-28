@@ -13,7 +13,7 @@ use Pterodactyl\Exceptions\Service\Discord\DiscordWebhookException;
 use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
 
 /**
- * Joytree: looks at one server, keeps its live status message up to date and sends crash alerts.
+ * JOYTREE: looks at one server, keeps its live status message up to date and sends crash alerts.
  */
 class DiscordSyncService
 {
@@ -185,7 +185,7 @@ class DiscordSyncService
             'allowed_users' => $users,
             'allowed_roles' => $roles,
             'downtime_seconds' => $isRecovery && $settings->last_alert_at ? $settings->last_alert_at->diffInSeconds($now, true) : null,
-        ]);
+        ], (string) config('app.name'));
         $this->webhook->send($settings->webhook_url, $payload);
 
         if ($isRecovery) {
@@ -201,7 +201,7 @@ class DiscordSyncService
      */
     private function updateStatusMessage(ServerDiscordSetting $settings, Server $server, array $snapshot, CarbonImmutable $now): void
     {
-        $payload = DiscordEmbedBuilder::status($snapshot, $now);
+        $payload = DiscordEmbedBuilder::status($snapshot, $now, (string) config('app.name'));
 
         if ($settings->status_message_id) {
             try {

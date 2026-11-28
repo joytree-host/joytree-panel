@@ -242,7 +242,7 @@ DISCORD_CLIENT_SECRET=your-client-secret
 sudo -u www-data php /var/www/joytree-panel/artisan config:clear
 ```
 
-Only the `identify` scope is requested. Joytree stores your Discord id, name and avatar and nothing else: the access token is revoked as soon as the profile has been read.
+Only the `identify` scope is requested. JOYTREE stores your Discord id, name and avatar and nothing else: the access token is revoked as soon as the profile has been read.
 
 ## Troubleshooting
 
