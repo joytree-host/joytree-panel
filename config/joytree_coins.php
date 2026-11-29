@@ -28,6 +28,10 @@ return [
     // on mobile networks, so keep this generous.
     'signup_per_hour' => (int) env('JOYTREE_SIGNUPS_PER_HOUR', 10),
 
+    // Servers one account can own at the same time through self-service, so a handful of coins cannot fill a node
+    // with tiny servers. Admins can still create more for anyone from the admin area.
+    'max_servers_per_user' => (int) env('JOYTREE_MAX_SERVERS_PER_USER', 3),
+
     // The largest amount an admin can add or remove in a single adjustment.
     'max_adjustment' => 1_000_000,
 ];

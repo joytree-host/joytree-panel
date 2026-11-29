@@ -122,6 +122,11 @@
                                 <i class="fa fa-circle"></i> <span>Coins</span>
                             </a>
                         </li>
+                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.plans') ?: 'active' }}">
+                            <a href="{{ route('admin.plans') }}">
+                                <i class="fa fa-cubes"></i> <span>Server Plans</span>
+                            </a>
+                        </li>
                         <li class="header">SERVICE MANAGEMENT</li>
                         <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.mounts') ?: 'active' }}">
                             <a href="{{ route('admin.mounts') }}">

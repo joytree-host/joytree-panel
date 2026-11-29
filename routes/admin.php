@@ -93,6 +93,25 @@ Route::group(['prefix' => 'coins'], function () {
 
 /*
 |--------------------------------------------------------------------------
+| Joytree Server Plans Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/plans
+|
+*/
+Route::group(['prefix' => 'plans'], function () {
+    Route::get('/', [Admin\ServerPlanController::class, 'index'])->name('admin.plans');
+    Route::get('/new', [Admin\ServerPlanController::class, 'create'])->name('admin.plans.new');
+    Route::get('/{plan:id}', [Admin\ServerPlanController::class, 'edit'])->name('admin.plans.edit');
+
+    Route::post('/new', [Admin\ServerPlanController::class, 'store']);
+    Route::post('/eggs', [Admin\ServerPlanController::class, 'eggs'])->name('admin.plans.eggs');
+    Route::patch('/{plan:id}', [Admin\ServerPlanController::class, 'update']);
+    Route::delete('/{plan:id}', [Admin\ServerPlanController::class, 'destroy'])->name('admin.plans.delete');
+});
+
+/*
+|--------------------------------------------------------------------------
 | User Controller Routes
 |--------------------------------------------------------------------------
 |

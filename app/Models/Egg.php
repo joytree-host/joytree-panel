@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property array<string, string> $docker_images
  * @property string $update_url
  * @property bool $force_outgoing_ip
+ * @property bool $user_deployable
  * @property array|null $file_denylist
  * @property string|null $config_files
  * @property string|null $config_startup
@@ -115,6 +116,8 @@ class Egg extends Model implements Identifiable
         'config_from' => 'integer',
         'script_is_privileged' => 'boolean',
         'force_outgoing_ip' => 'boolean',
+        // Joytree: not fillable on purpose, only the admin self-service page changes it.
+        'user_deployable' => 'boolean',
         'copy_script_from' => 'integer',
         'features' => 'array',
         'docker_images' => 'array',
