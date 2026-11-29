@@ -36,7 +36,12 @@ export default () => {
     const initial = new URLSearchParams(location.search).get('q') || '';
 
     const [query, setQuery] = useState(initial);
-    const [platform, setPlatform] = useState<'all' | BotPlatformId>('all');
+    const initialPlatform = new URLSearchParams(location.search).get('platform');
+    const [platform, setPlatform] = useState<'all' | BotPlatformId>(
+        initialPlatform === 'telegram' || initialPlatform === 'whatsapp' || initialPlatform === 'discord'
+            ? initialPlatform
+            : 'all'
+    );
     const [language, setLanguage] = useState('');
     const [sort, setSort] = useState<'auto' | BotSort>('auto');
     const [page, setPage] = useState(1);

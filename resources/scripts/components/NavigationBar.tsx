@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCogs, faLayerGroup, faRobot, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
+import { faCogs, faLayerGroup, faRobot, faSignOutAlt, faStore } from '@fortawesome/free-solid-svg-icons';
 import { useStoreState } from 'easy-peasy';
 import { ApplicationStore } from '@/state';
 import CommandPalette from '@/components/palette/CommandPalette';
@@ -79,6 +79,11 @@ export default () => {
                     <Tooltip placement={'bottom'} content={'Dashboard'}>
                         <NavLink to={'/'} exact>
                             <FontAwesomeIcon icon={faLayerGroup} />
+                        </NavLink>
+                    </Tooltip>
+                    <Tooltip placement={'bottom'} content={'Store'}>
+                        <NavLink to={'/store'}>
+                            <FontAwesomeIcon icon={faStore} />
                         </NavLink>
                     </Tooltip>
                     <Tooltip placement={'bottom'} content={'Bot Hub'}>

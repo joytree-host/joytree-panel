@@ -9,6 +9,8 @@ import { useLocation } from 'react-router';
 import Spinner from '@/components/elements/Spinner';
 import routes from '@/routers/routes';
 import BotHubContainer from '@/components/bots/BotHubContainer';
+import StoreContainer from '@/components/store/StoreContainer';
+import GameDetail from '@/components/store/GameDetail';
 
 export default () => {
     const location = useLocation();
@@ -34,6 +36,12 @@ export default () => {
                     <Switch location={location}>
                         <Route path={'/'} exact>
                             <DashboardContainer />
+                        </Route>
+                        <Route path={'/store'} exact>
+                            <StoreContainer />
+                        </Route>
+                        <Route path={'/store/:eggId'} exact>
+                            <GameDetail />
                         </Route>
                         <Route path={'/bots'} exact>
                             <BotHubContainer />
