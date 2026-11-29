@@ -68,7 +68,8 @@ export default ({ entry, cheapest, onOpen }: Props) => (
                     {cheapest ? `Install · from ${priceLabel(cheapest.price)}` : 'Install'}
                 </button>
             </div>
-            <GameIcon egg={entry.egg} size={5} className={'ring-4 ring-white/25 sm:!h-36 sm:!w-36'} />
+            <GameIcon egg={entry.egg} size={5} className={'ring-4 ring-white/25 sm:hidden'} />
+            <GameIcon egg={entry.egg} size={9} className={'hidden ring-4 ring-white/25 sm:flex'} />
         </div>
     </div>
 );

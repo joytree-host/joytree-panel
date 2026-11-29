@@ -10,7 +10,7 @@ interface Props {
 
 /** "Explore games": two columns of tiles, name on the left and a coloured glyph on the right, like the Play Store. */
 export default ({ categories, active, onPick }: Props) => (
-    <div className={'grid grid-cols-2 gap-3'}>
+    <div className={'grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4'}>
         {categories.map(({ category: c, count }) => (
             <button
                 key={c.id}
