@@ -7,6 +7,10 @@ export interface SiteSettings {
         enabled: boolean;
         siteKey: string;
     };
+    signup: {
+        enabled: boolean;
+        startingCoins: number;
+    };
 }
 
 export interface SettingsStore {

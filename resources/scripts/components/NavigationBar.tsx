@@ -42,6 +42,7 @@ const RightNavigation = styled.div`
 export default () => {
     const name = useStoreState((state: ApplicationStore) => state.settings.data!.name);
     const rootAdmin = useStoreState((state: ApplicationStore) => state.user.data!.rootAdmin);
+    const coins = useStoreState((state: ApplicationStore) => state.user.data!.coins);
     const [isLoggingOut, setIsLoggingOut] = useState(false);
 
     const onTriggerLogout = () => {
@@ -84,6 +85,14 @@ export default () => {
                         <NavLink to={'/bots'}>
                             <FontAwesomeIcon icon={faRobot} />
                         </NavLink>
+                    </Tooltip>
+                    <Tooltip placement={'bottom'} content={'Your coins'}>
+                        <span className={'navigation-link cursor-default'} aria-label={`${coins} coins`}>
+                            <span className={'mr-2 text-yellow-400'} aria-hidden>
+                                &#9679;
+                            </span>
+                            <span className={'font-medium tabular-nums'}>{coins.toLocaleString()}</span>
+                        </span>
                     </Tooltip>
                     {rootAdmin && (
                         <Tooltip placement={'bottom'} content={'Admin'}>

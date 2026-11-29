@@ -22,6 +22,7 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
 
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const { enabled: recaptchaEnabled, siteKey } = useStoreState((state) => state.settings.data!.recaptcha);
+    const signupEnabled = useStoreState((state) => state.settings.data!.signup.enabled);
 
     useEffect(() => {
         clearFlashes();
@@ -107,6 +108,16 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
                             Forgot password?
                         </Link>
                     </div>
+                    {signupEnabled && (
+                        <div css={tw`mt-4 text-center`}>
+                            <Link
+                                to={'/auth/register'}
+                                css={tw`text-sm font-medium text-neutral-700 no-underline hover:text-neutral-900`}
+                            >
+                                New here? Create an account
+                            </Link>
+                        </div>
+                    )}
                 </LoginFormContainer>
             )}
         </Formik>

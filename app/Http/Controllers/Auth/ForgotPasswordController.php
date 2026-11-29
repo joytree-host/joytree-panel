@@ -11,7 +11,23 @@ use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 
 class ForgotPasswordController extends Controller
 {
-    use SendsPasswordResetEmails;
+    use SendsPasswordResetEmails {
+        sendResetLinkEmail as private sendResetLinkEmailUsingBroker;
+    }
+
+    /**
+     * Joytree: accounts made through username signup have a made-up email address. Mailing it would only fail, so
+     * answer the same way as for any other address and send nothing.
+     */
+    public function sendResetLinkEmail(Request $request)
+    {
+        $email = mb_strtolower((string) $request->input('email'));
+        if (str_ends_with($email, '@' . config('joytree_coins.placeholder_email_domain'))) {
+            return $this->sendResetLinkResponse($request, Password::RESET_LINK_SENT);
+        }
+
+        return $this->sendResetLinkEmailUsingBroker($request);
+    }
 
     /**
      * Get the response for a failed password reset link.

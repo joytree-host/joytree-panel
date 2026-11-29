@@ -29,6 +29,7 @@ interface ExtendedWindow extends Window {
         root_admin: boolean;
         use_totp: boolean;
         language: string;
+        coins: number;
         updated_at: string;
         created_at: string;
         /* eslint-enable camelcase */
@@ -45,6 +46,7 @@ const App = () => {
             username: PterodactylUser.username,
             email: PterodactylUser.email,
             language: PterodactylUser.language,
+            coins: PterodactylUser.coins ?? 0,
             rootAdmin: PterodactylUser.root_admin,
             useTotp: PterodactylUser.use_totp,
             createdAt: new Date(PterodactylUser.created_at),
