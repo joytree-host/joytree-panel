@@ -27,6 +27,10 @@ class AssetComposer
                 'enabled' => config('recaptcha.enabled', false),
                 'siteKey' => config('recaptcha.website_key') ?? '',
             ],
+            'sso' => [
+                'enabled' => \Pterodactyl\Http\Controllers\Auth\JoytreeSsoController::enabled(),
+                'siteUrl' => (string) config('joytree_sso.site_url', ''),
+            ],
             'signup' => [
                 'enabled' => (bool) config('joytree_coins.signup_enabled', false),
                 'startingCoins' => (int) config('joytree_coins.starting_coins', 0),

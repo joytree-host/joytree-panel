@@ -33,6 +33,9 @@ Route::middleware(['throttle:authentication'])->group(function () {
         ->name('auth.post.register')
         ->middleware('recaptcha');
 
+    // Joytree: sign in with the account from the Joytree website.
+    Route::post('/sso', [Auth\JoytreeSsoController::class, 'login'])->name('auth.post.sso');
+
     // Forgot password route. A post to this endpoint will trigger an
     // email to be sent containing a reset token.
     Route::post('/password', [Auth\ForgotPasswordController::class, 'sendResetLinkEmail'])

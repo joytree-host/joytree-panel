@@ -10,6 +10,7 @@ import tw from 'twin.macro';
 import Button from '@/components/elements/Button';
 import Reaptcha from 'reaptcha';
 import useFlash from '@/plugins/useFlash';
+import joytreeSso from '@/api/auth/joytreeSso';
 
 interface Values {
     username: string;
@@ -65,6 +66,23 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
             });
     };
 
+    const sso = useStoreState((state) => state.settings.data!.sso);
+    const [ssoBusy, setSsoBusy] = useState(false);
+
+    const continueWithJoytree = () => {
+        clearFlashes();
+        setSsoBusy(true);
+        joytreeSso(sso.siteUrl)
+            .then((response) => {
+                // @ts-expect-error this is valid
+                window.location = response.intended || '/';
+            })
+            .catch((error) => {
+                setSsoBusy(false);
+                clearAndAddHttpError({ error });
+            });
+    };
+
     return (
         <Formik
             onSubmit={onSubmit}
@@ -108,6 +126,20 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
                             Forgot password?
                         </Link>
                     </div>
+                    {sso.enabled && (
+                        <div css={tw`mt-6`}>
+                            <Button
+                                type={'button'}
+                                size={'xlarge'}
+                                isSecondary
+                                isLoading={ssoBusy}
+                                disabled={ssoBusy || isSubmitting}
+                                onClick={continueWithJoytree}
+                            >
+                                Continue with Joytree
+                            </Button>
+                        </div>
+                    )}
                     {signupEnabled && (
                         <div css={tw`mt-4 text-center`}>
                             <Link

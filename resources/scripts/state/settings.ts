@@ -7,6 +7,10 @@ export interface SiteSettings {
         enabled: boolean;
         siteKey: string;
     };
+    sso: {
+        enabled: boolean;
+        siteUrl: string;
+    };
     signup: {
         enabled: boolean;
         startingCoins: number;
