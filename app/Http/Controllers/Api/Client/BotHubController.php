@@ -43,6 +43,7 @@ class BotHubController extends ClientApiController
                 'env_runtimes' => array_values(array_filter($ready, fn ($k) => !empty(config("joytree_bots.deploy.runtimes.$k.variables.env")))),
                 'limits' => $deploy ? config('joytree_bots.deploy.limits') : null,
                 'max_per_user' => (int) config('joytree_bots.deploy.max_per_user'),
+                'price' => BotDeployer::price(),
                 'used' => $deploy ? BotDeployer::countFor($request->user()) : 0,
             ],
         ]);

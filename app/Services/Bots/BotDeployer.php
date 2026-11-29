@@ -8,7 +8,9 @@ use Pterodactyl\Models\User;
 use Pterodactyl\Models\Server;
 use Illuminate\Support\Facades\Cache;
 use Pterodactyl\Exceptions\DisplayException;
+use Pterodactyl\Exceptions\Service\Coins\InsufficientCoinsException;
 use Pterodactyl\Models\Objects\DeploymentObject;
+use Pterodactyl\Services\Coins\ServerCharge;
 use Pterodactyl\Services\Servers\ServerCreationService;
 use Pterodactyl\Exceptions\Service\Deployment\NoViableNodeException;
 use Pterodactyl\Exceptions\Service\Deployment\NoViableAllocationException;
@@ -23,8 +25,14 @@ class BotDeployer
 {
     public const EXTERNAL_ID_PREFIX = 'bothub-';
 
-    public function __construct(private BotHub $hub, private ServerCreationService $creation)
+    public function __construct(private BotHub $hub, private ServerCreationService $creation, private ServerCharge $charge)
     {
+    }
+
+    /** What deploying a bot costs, in coins. 0 makes it free. */
+    public static function price(): int
+    {
+        return max(0, (int) config('joytree_bots.deploy.price'));
     }
 
     public static function enabled(): bool
@@ -76,6 +84,11 @@ class BotDeployer
         }
 
         try {
+            $user->refresh();
+            if ($user->coins < self::price()) {
+                throw new InsufficientCoinsException((int) $user->coins, self::price());
+            }
+
             if (self::countFor($user) >= (int) $cfg['max_per_user']) {
                 throw new DisplayException('You already have ' . (int) $cfg['max_per_user'] . ' bots deployed from the Hub. Delete one to deploy another.');
             }
@@ -116,7 +129,8 @@ class BotDeployer
             $images = array_values($egg->docker_images ?? []);
 
             try {
-                return $this->creation->handle([
+                // Paid for with coins like every other server: charged first, refunded if the server cannot be made.
+                return $this->charge->run($user, self::price(), 'Bot: ' . $in['name'] . ' (' . $repo['full_name'] . ')', fn () => $this->creation->handle([
                     'external_id' => self::EXTERNAL_ID_PREFIX . Str::lower(Str::random(20)),
                     'name' => $in['name'],
                     'description' => 'Bot from GitHub: ' . $repo['full_name'],
@@ -137,9 +151,9 @@ class BotDeployer
                     'allocation_limit' => 0,
                     'backup_limit' => (int) $cfg['backups'],
                     'start_on_completion' => true,
-                ], (new DeploymentObject())->setLocations($cfg['locations'] ?? [])->setDedicated(false)->setPorts([]));
+                ], (new DeploymentObject())->setLocations($cfg['locations'] ?? [])->setDedicated(false)->setPorts([])));
             } catch (NoViableNodeException|NoViableAllocationException) {
-                throw new DisplayException('There is no free capacity for a new bot right now. Please try again later.');
+                throw new DisplayException('There is no free capacity for a new bot right now. Please try again later.' . (self::price() > 0 ? ' Your coins were refunded.' : ''));
             }
         } finally {
             $lock->release();

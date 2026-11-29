@@ -44,6 +44,10 @@ return [
         ],
         'backups' => (int) env('JOYTREE_BOTS_BACKUPS', 1),
 
+        // What deploying a bot costs, in coins, taken like any other server and refunded if it cannot be created.
+        // 0 makes it free. The default matches the Starter plan, the same size a deployed bot gets.
+        'price' => (int) env('JOYTREE_BOTS_PRICE', 10),
+
         // How many bot servers one person may have deployed from the Hub at the same time.
         'max_per_user' => (int) env('JOYTREE_BOTS_MAX_PER_USER', 2),
 
