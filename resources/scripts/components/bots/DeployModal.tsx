@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import { useStoreActions } from 'easy-peasy';
 import { mutate } from 'swr';
 import Modal from '@/components/elements/Modal';
 import { Button } from '@/components/elements/button/index';
@@ -19,6 +20,8 @@ const label = 'mb-1 block text-xs uppercase text-gray-300';
 
 export default ({ repo, info, onClose }: Props) => {
     const history = useHistory();
+    const updateUserData = useStoreActions((actions) => actions.user.updateUserData);
+    const price = info.deploy.price;
     const runtime = repo.runtime!;
     const canEnv = info.deploy.envRuntimes.includes(runtime);
 
@@ -46,6 +49,8 @@ export default ({ repo, info, onClose }: Props) => {
         })
             .then((server) => {
                 mutate('bots:info');
+                // coins were taken for the server, so keep the balance in the top bar right
+                updateUserData({ coins: server.balance });
                 history.push(`/server/${server.identifier}`);
             })
             .catch((error) => {
@@ -161,7 +166,16 @@ export default ({ repo, info, onClose }: Props) => {
                 </p>
             )}
 
-            <div className={'mt-5 flex justify-end gap-2'}>
+            <div className={'mt-5 flex items-center justify-end gap-3'}>
+                <p className={'mr-auto text-sm text-gray-200'}>
+                    {price > 0 ? (
+                        <>
+                            Cost: <strong className={'text-gray-50'}>{price} coins</strong>
+                        </>
+                    ) : (
+                        'Free'
+                    )}
+                </p>
                 <Button.Text type={'button'} onClick={onClose}>
                     Cancel
                 </Button.Text>

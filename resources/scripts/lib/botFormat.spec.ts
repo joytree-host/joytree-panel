@@ -31,6 +31,7 @@ const info = (over: Partial<BotHubInfo['deploy']> = {}): BotHubInfo => ({
         limits: null,
         maxPerUser: 2,
         used: 0,
+        price: 0,
         ...over,
     },
 });

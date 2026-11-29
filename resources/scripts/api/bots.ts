@@ -33,6 +33,7 @@ export interface BotHubInfo {
         limits: { memory: number; disk: number; cpu: number } | null;
         maxPerUser: number;
         used: number;
+        price: number;
     };
 }
 
@@ -93,6 +94,7 @@ export const getBotHub = async (): Promise<BotHubInfo> => {
             limits: data.deploy.limits,
             maxPerUser: data.deploy.max_per_user,
             used: data.deploy.used,
+            price: data.deploy.price ?? 0,
         },
     };
 };
@@ -117,8 +119,10 @@ export const searchBots = async (p: BotSearchParams): Promise<BotSearchResult> =
     };
 };
 
-export const deployBot = async (payload: DeployPayload): Promise<{ identifier: string; name: string }> => {
+export const deployBot = async (
+    payload: DeployPayload
+): Promise<{ identifier: string; name: string; balance: number }> => {
     const { data } = await http.post('/api/client/bots/deploy', payload);
 
-    return { identifier: data.identifier, name: data.name };
+    return { identifier: data.identifier, name: data.name, balance: data.balance };
 };

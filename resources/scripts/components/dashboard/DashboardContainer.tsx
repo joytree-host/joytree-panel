@@ -10,6 +10,7 @@ import { usePersistedState } from '@/plugins/usePersistedState';
 import Switch from '@/components/elements/Switch';
 import tw from 'twin.macro';
 import useSWR from 'swr';
+import { Link } from 'react-router-dom';
 import { PaginatedResult } from '@/api/http';
 import Pagination from '@/components/elements/Pagination';
 import { useLocation } from 'react-router-dom';
@@ -78,11 +79,21 @@ export default () => {
                                 <ServerRow key={server.uuid} server={server} css={index > 0 ? tw`mt-2` : undefined} />
                             ))
                         ) : (
-                            <p css={tw`text-center text-sm text-neutral-400`}>
-                                {showOnlyAdmin
-                                    ? 'There are no other servers to display.'
-                                    : 'There are no servers associated with your account.'}
-                            </p>
+                            <div css={tw`text-center`}>
+                                <p css={tw`text-sm text-neutral-400`}>
+                                    {showOnlyAdmin
+                                        ? 'There are no other servers to display.'
+                                        : 'There are no servers associated with your account.'}
+                                </p>
+                                {!showOnlyAdmin && (
+                                    <Link
+                                        to={'/create'}
+                                        css={tw`inline-block mt-4 px-5 py-2 rounded text-sm font-medium bg-primary-500 text-primary-50 no-underline hover:bg-primary-600`}
+                                    >
+                                        Create your first server
+                                    </Link>
+                                )}
+                            </div>
                         )
                     }
                 </Pagination>

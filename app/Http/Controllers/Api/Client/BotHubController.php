@@ -83,6 +83,7 @@ class BotHubController extends ClientApiController
             'identifier' => $server->uuid,
             'short_id' => $server->uuidShort,
             'name' => $server->name,
+            'balance' => (int) $request->user()->fresh()->coins,
         ], 201);
     }
 
