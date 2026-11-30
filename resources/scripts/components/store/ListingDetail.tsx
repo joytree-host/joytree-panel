@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import useSWR from 'swr';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faExternalLinkAlt, faInfoCircle } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faCheckCircle, faExternalLinkAlt, faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import { useStoreState } from 'easy-peasy';
 import PageContentBlock from '@/components/elements/PageContentBlock';
 import Spinner from '@/components/elements/Spinner';
@@ -13,6 +13,7 @@ import { deployBlocker } from '@/lib/botFormat';
 import { categoryLabel, statusLabel } from '@/lib/listingFormat';
 import ListingIcon from '@/components/store/ListingIcon';
 import MediaGallery from '@/components/store/MediaGallery';
+import CommunityLinks from '@/components/store/CommunityLinks';
 import DeployModal from '@/components/bots/DeployModal';
 
 const Stat = ({ top, bottom }: { top: React.ReactNode; bottom: string }) => (
@@ -166,6 +167,34 @@ export default () => {
 
                 <h2 className={'mb-2 mt-8 font-header text-xl font-medium text-gray-50'}>About this {listing.type}</h2>
                 <p className={'whitespace-pre-line break-words text-gray-200'}>{listing.description}</p>
+
+                {listing.features.length > 0 && (
+                    <section aria-label={'Key features'}>
+                        <h2 className={'mb-3 mt-8 font-header text-xl font-medium text-gray-50'}>Key features</h2>
+                        <ul className={'space-y-2'}>
+                            {listing.features.map((f) => (
+                                <li key={f} className={'flex items-start gap-3 text-gray-200'}>
+                                    <FontAwesomeIcon
+                                        icon={faCheckCircle}
+                                        className={'mt-1 flex-none text-primary-400'}
+                                    />
+                                    <span className={'break-words'}>{f}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
+
+                {listing.howTo && (
+                    <section aria-label={listing.type === 'bot' ? 'How to use it' : 'How to join'}>
+                        <h2 className={'mb-2 mt-8 font-header text-xl font-medium text-gray-50'}>
+                            {listing.type === 'bot' ? 'How to use it' : 'How to join'}
+                        </h2>
+                        <p className={'whitespace-pre-line break-words text-gray-200'}>{listing.howTo}</p>
+                    </section>
+                )}
+
+                <CommunityLinks links={listing.links} />
 
                 {mine && (
                     <button

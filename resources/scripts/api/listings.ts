@@ -11,12 +11,33 @@ export interface ListingVideo {
     thumbnail: string | null;
 }
 
+export type CommunityLinkType =
+    | 'discord'
+    | 'telegram'
+    | 'whatsapp'
+    | 'youtube'
+    | 'x'
+    | 'instagram'
+    | 'tiktok'
+    | 'facebook'
+    | 'reddit'
+    | 'github'
+    | 'website';
+
+export interface CommunityLink {
+    type: CommunityLinkType;
+    url: string;
+}
+
 export interface Listing {
     id: number;
     type: ListingType;
     name: string;
     tagline: string;
     description: string;
+    features: string[];
+    howTo: string | null;
+    links: CommunityLink[];
     category: string;
     status: ListingStatus;
     rejectReason: string | null;
@@ -43,6 +64,9 @@ export interface ListingForm {
     name: string;
     tagline: string;
     description: string;
+    features: string[];
+    howTo: string;
+    links: CommunityLink[];
     category: string;
     videoUrl: string;
     repo: string;
@@ -61,6 +85,9 @@ const rawToListing = (d: any): Listing => ({
     name: d.name,
     tagline: d.tagline,
     description: d.description,
+    features: d.features || [],
+    howTo: d.how_to ?? null,
+    links: d.links || [],
     category: d.category,
     status: d.status,
     rejectReason: d.reject_reason ?? null,
@@ -107,6 +134,17 @@ export const saveListing = async (form: ListingForm, id?: number): Promise<Listi
     body.append('tagline', form.tagline.trim());
     body.append('description', form.description.trim());
     body.append('category', form.category);
+    form.features
+        .map((f) => f.trim())
+        .filter(Boolean)
+        .forEach((f) => body.append('features[]', f));
+    body.append('how_to', form.howTo.trim());
+    form.links
+        .filter((l) => l.url.trim() !== '')
+        .forEach((l, i) => {
+            body.append(`links[${i}][type]`, l.type);
+            body.append(`links[${i}][url]`, l.url.trim());
+        });
     body.append('video_url', form.videoUrl.trim());
     body.append('repo', form.repo.trim());
     body.append('website_url', form.websiteUrl.trim());

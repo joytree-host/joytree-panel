@@ -114,4 +114,44 @@ class ListingLinks
 
         return $value;
     }
+
+    /** The kinds of community link, and the sites each one may point to (the address must be on one of these hosts). */
+    public const COMMUNITY = [
+        'discord' => ['discord.gg', 'discord.com', 'discordapp.com'],
+        'telegram' => ['t.me', 'telegram.me', 'telegram.dog'],
+        'whatsapp' => ['chat.whatsapp.com', 'whatsapp.com', 'wa.me'],
+        'youtube' => ['youtube.com', 'youtu.be'],
+        'x' => ['x.com', 'twitter.com'],
+        'instagram' => ['instagram.com'],
+        'tiktok' => ['tiktok.com'],
+        'facebook' => ['facebook.com', 'fb.com', 'fb.me'],
+        'reddit' => ['reddit.com'],
+        'github' => ['github.com'],
+        'website' => [],
+    ];
+
+    /**
+     * One community link, checked against the site its type belongs to. "website" accepts any normal address.
+     * Returns the cleaned address, or null when it does not fit the type.
+     */
+    public static function community(string $type, ?string $value): ?string
+    {
+        if (!isset(self::COMMUNITY[$type])) {
+            return null;
+        }
+
+        $url = self::website($value);
+        if ($url === null || $type === 'website') {
+            return $url;
+        }
+
+        $host = strtolower(preg_replace('/^(www|m)\./i', '', (string) parse_url($url, PHP_URL_HOST)));
+        foreach (self::COMMUNITY[$type] as $allowed) {
+            if ($host === $allowed) {
+                return $url;
+            }
+        }
+
+        return null;
+    }
 }

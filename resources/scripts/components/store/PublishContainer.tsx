@@ -6,8 +6,17 @@ import { faArrowLeft, faCamera, faCheckCircle, faPlus, faTimes } from '@fortawes
 import PageContentBlock from '@/components/elements/PageContentBlock';
 import Spinner from '@/components/elements/Spinner';
 import { httpErrorToHuman } from '@/api/http';
-import { Listing, ListingForm, ListingType, getMyListings, saveListing } from '@/api/listings';
-import { MAX_ICON_MB, MAX_SHOT_MB, categoryLabel, imageProblem, videoPreview } from '@/lib/listingFormat';
+import { CommunityLink, Listing, ListingForm, ListingType, getMyListings, saveListing } from '@/api/listings';
+import {
+    COMMUNITY_TYPES,
+    MAX_ICON_MB,
+    MAX_SHOT_MB,
+    categoryLabel,
+    communityProblem,
+    communityType,
+    imageProblem,
+    videoPreview,
+} from '@/lib/listingFormat';
 import ListingIcon from '@/components/store/ListingIcon';
 import VideoPreview from '@/components/store/VideoPreview';
 import { ListingShelfCard } from '@/components/store/ListingCard';
@@ -22,6 +31,9 @@ const empty: ListingForm = {
     name: '',
     tagline: '',
     description: '',
+    features: [],
+    howTo: '',
+    links: [],
     category: 'telegram',
     videoUrl: '',
     repo: '',
@@ -63,6 +75,9 @@ export default () => {
                 name: existing.name,
                 tagline: existing.tagline,
                 description: existing.description,
+                features: existing.features,
+                howTo: existing.howTo ?? '',
+                links: existing.links,
                 category: existing.category,
                 videoUrl: existing.video?.url ?? '',
                 repo: existing.repo ?? '',
@@ -141,6 +156,8 @@ export default () => {
         if (!form.icon && !existing?.icon) return 'Add an icon.';
         if (form.repo.trim() === '' && form.websiteUrl.trim() === '') return 'Add a GitHub repository or a website.';
         if (form.videoUrl.trim() !== '' && !video) return 'The video must be a YouTube or Vimeo link.';
+        if (form.links.some((l) => l.url.trim() !== '' && communityProblem(l.type, l.url) !== null))
+            return 'Check the community links.';
 
         return null;
     })();
@@ -201,6 +218,9 @@ export default () => {
         name: form.name.trim() || 'Your name',
         tagline: form.tagline,
         description: '',
+        features: [],
+        howTo: null,
+        links: [],
         category: form.category,
         status: 'pending',
         rejectReason: null,
@@ -371,6 +391,148 @@ export default () => {
                         placeholder={'What it does, how to use it, what makes it special'}
                     />
                     <p className={hint}>{form.description.length}/4000 · plain text only</p>
+                </div>
+
+                {/* features */}
+                <div className={'mt-6'}>
+                    <span className={label}>Key features (optional, up to 10)</span>
+                    <div className={'space-y-2'}>
+                        {form.features.map((f, i) => (
+                            <div key={i} className={'flex gap-2'}>
+                                <input
+                                    className={input}
+                                    value={f}
+                                    maxLength={80}
+                                    aria-label={`Feature ${i + 1}`}
+                                    onChange={(e) =>
+                                        set(
+                                            'features',
+                                            form.features.map((x, j) => (j === i ? e.target.value : x))
+                                        )
+                                    }
+                                    placeholder={'e.g. Plays music from YouTube'}
+                                />
+                                <button
+                                    type={'button'}
+                                    aria-label={`Remove feature ${i + 1}`}
+                                    onClick={() =>
+                                        set(
+                                            'features',
+                                            form.features.filter((_, j) => j !== i)
+                                        )
+                                    }
+                                    className={
+                                        'flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gray-600 text-gray-200 hover:bg-gray-500'
+                                    }
+                                >
+                                    <FontAwesomeIcon icon={faTimes} />
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+                    {form.features.length < 10 && (
+                        <button
+                            type={'button'}
+                            onClick={() => set('features', [...form.features, ''])}
+                            className={
+                                'mt-2 rounded-full border border-gray-400 px-4 py-1.5 text-sm text-gray-100 hover:bg-gray-600'
+                            }
+                        >
+                            <FontAwesomeIcon icon={faPlus} className={'mr-2'} />
+                            Add a feature
+                        </button>
+                    )}
+                </div>
+
+                {/* how to */}
+                <div className={'mt-5'}>
+                    <label htmlFor={'l-how'} className={label}>
+                        {form.type === 'bot' ? 'How to use it (optional)' : 'How to join (optional)'}
+                    </label>
+                    <textarea
+                        id={'l-how'}
+                        className={`${input} min-h-[6rem]`}
+                        value={form.howTo}
+                        maxLength={2000}
+                        onChange={(e) => set('howTo', e.target.value)}
+                        placeholder={
+                            form.type === 'bot'
+                                ? 'Steps to add it to a chat, commands to try…'
+                                : 'Server address, version, rules, how to get started…'
+                        }
+                    />
+                    <p className={hint}>{form.howTo.length}/2000 · plain text only</p>
+                </div>
+
+                {/* community links */}
+                <div className={'mt-5'}>
+                    <span className={label}>Community links (optional, up to 8)</span>
+                    <div className={'space-y-3'}>
+                        {form.links.map((l, i) => {
+                            const bad = communityProblem(l.type, l.url);
+                            const update = (patch: Partial<CommunityLink>) =>
+                                set(
+                                    'links',
+                                    form.links.map((x, j) => (j === i ? { ...x, ...patch } : x))
+                                );
+
+                            return (
+                                <div key={i}>
+                                    <div className={'flex gap-2'}>
+                                        <select
+                                            aria-label={`Link ${i + 1} type`}
+                                            className={`${input} !w-36 flex-none`}
+                                            value={l.type}
+                                            onChange={(e) => update({ type: e.target.value as CommunityLink['type'] })}
+                                        >
+                                            {COMMUNITY_TYPES.map((t) => (
+                                                <option key={t.id} value={t.id}>
+                                                    {t.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                        <input
+                                            className={input}
+                                            value={l.url}
+                                            aria-label={`Link ${i + 1} address`}
+                                            inputMode={'url'}
+                                            onChange={(e) => update({ url: e.target.value })}
+                                            placeholder={communityType(l.type).placeholder}
+                                        />
+                                        <button
+                                            type={'button'}
+                                            aria-label={`Remove link ${i + 1}`}
+                                            onClick={() =>
+                                                set(
+                                                    'links',
+                                                    form.links.filter((_, j) => j !== i)
+                                                )
+                                            }
+                                            className={
+                                                'flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gray-600 text-gray-200 hover:bg-gray-500'
+                                            }
+                                        >
+                                            <FontAwesomeIcon icon={faTimes} />
+                                        </button>
+                                    </div>
+                                    {bad && <p className={'mt-1 text-xs text-red-400'}>{bad}</p>}
+                                </div>
+                            );
+                        })}
+                    </div>
+                    {form.links.length < 8 && (
+                        <button
+                            type={'button'}
+                            onClick={() => set('links', [...form.links, { type: 'discord', url: '' }])}
+                            className={
+                                'mt-2 rounded-full border border-gray-400 px-4 py-1.5 text-sm text-gray-100 hover:bg-gray-600'
+                            }
+                        >
+                            <FontAwesomeIcon icon={faPlus} className={'mr-2'} />
+                            Add a link
+                        </button>
+                    )}
+                    <p className={hint}>Discord server, Telegram group, WhatsApp channel, YouTube channel and more.</p>
                 </div>
 
                 {/* screenshots */}

@@ -78,4 +78,29 @@ class ListingLinksTest extends TestCase
         $this->assertNull(ListingLinks::website('https://localhost'));
         $this->assertNull(ListingLinks::website('ftp://example.com'));
     }
+
+    /** @dataProvider communityProvider */
+    public function testCommunity(string $type, string $input, ?string $expected): void
+    {
+        $this->assertSame($expected, ListingLinks::community($type, $input));
+    }
+
+    public static function communityProvider(): array
+    {
+        return [
+            ['discord', 'https://discord.gg/abc123', 'https://discord.gg/abc123'],
+            ['discord', 'discord.com/invite/abc123', 'https://discord.com/invite/abc123'],
+            ['discord', 'https://discord.gg.evil.test/abc', null],
+            ['discord', 'https://t.me/mychannel', null],
+            ['telegram', 'https://t.me/mychannel', 'https://t.me/mychannel'],
+            ['whatsapp', 'https://chat.whatsapp.com/Abc123', 'https://chat.whatsapp.com/Abc123'],
+            ['youtube', 'https://www.youtube.com/@mychannel', 'https://www.youtube.com/@mychannel'],
+            ['x', 'https://twitter.com/me', 'https://twitter.com/me'],
+            ['github', 'https://github.com/me', 'https://github.com/me'],
+            ['website', 'https://mysite.example.com', 'https://mysite.example.com'],
+            ['website', 'javascript:alert(1)', null],
+            ['discord', 'https://user:pw@discord.gg/abc', null],
+            ['nonsense', 'https://discord.gg/abc', null],
+        ];
+    }
 }

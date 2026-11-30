@@ -79,6 +79,9 @@ class StoreListingController extends ClientApiController
             'tagline' => $data['tagline'],
             'description' => $data['description'],
             'category' => $data['category'],
+            'features' => $data['features'],
+            'how_to' => $data['how_to'],
+            'links' => $data['links'],
             'video_url' => $data['video_url'],
             'repo' => $data['repo'],
             'website_url' => $data['website_url'],
@@ -117,6 +120,9 @@ class StoreListingController extends ClientApiController
             'tagline' => $data['tagline'],
             'description' => $data['description'],
             'category' => $data['category'],
+            'features' => $data['features'],
+            'how_to' => $data['how_to'],
+            'links' => $data['links'],
             'video_url' => $data['video_url'],
             'repo' => $data['repo'],
             'website_url' => $data['website_url'],
@@ -189,6 +195,12 @@ class StoreListingController extends ClientApiController
             'screenshots.*' => ['file', 'mimes:png,jpg,jpeg,webp', 'max:4096'],
             'keep_screenshots' => ['sometimes', 'array', 'max:' . $max],
             'keep_screenshots.*' => ['string', 'max:64'],
+            'features' => ['sometimes', 'array', 'max:10'],
+            'features.*' => ['nullable', 'string', 'max:80'],
+            'how_to' => ['nullable', 'string', 'max:2000'],
+            'links' => ['sometimes', 'array', 'max:8'],
+            'links.*.type' => ['required', 'string', Rule::in(array_keys(ListingLinks::COMMUNITY))],
+            'links.*.url' => ['required', 'string', 'max:255'],
             'video_url' => ['nullable', 'string', 'max:255'],
             'repo' => ['nullable', 'string', 'max:140'],
             'website_url' => ['nullable', 'string', 'max:255'],
@@ -217,6 +229,18 @@ class StoreListingController extends ClientApiController
             throw new DisplayException('Games need a website or a server address page. Repositories are for bots.');
         }
 
+        $features = array_values(array_filter(array_map(fn ($f) => trim((string) $f), (array) ($data['features'] ?? [])), fn ($f) => $f !== ''));
+
+        $links = [];
+        foreach ((array) ($data['links'] ?? []) as $link) {
+            $clean = ListingLinks::community($link['type'], $link['url']);
+            if ($clean === null) {
+                throw new DisplayException('The ' . $link['type'] . ' link does not look like a ' . $link['type'] . ' address.');
+            }
+            // the same address twice is shown once
+            $links[$clean] = ['type' => $link['type'], 'url' => $clean];
+        }
+
         $count = count($request->file('screenshots', [])) + count((array) $request->input('keep_screenshots', []));
         if ($count > $max) {
             throw new DisplayException("You can add up to $max screenshots.");
@@ -228,6 +252,9 @@ class StoreListingController extends ClientApiController
             'tagline' => trim($data['tagline']),
             'description' => trim($data['description']),
             'category' => $data['category'],
+            'features' => $features,
+            'how_to' => trim((string) ($data['how_to'] ?? '')) ?: null,
+            'links' => array_values($links),
             'video_url' => $video !== '' ? ListingLinks::video($video)['url'] : null,
             'repo' => $repo !== '' ? ListingLinks::github($repo) : null,
             'website_url' => $site !== '' ? ListingLinks::website($site) : null,

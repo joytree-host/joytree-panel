@@ -43,7 +43,16 @@
                 <div class="box-body">
                     <p><strong>{{ $listing->tagline }}</strong></p>
                     <p style="white-space: pre-line;">{{ $listing->description }}</p>
+                    @if(!empty($listing->features))
+                        <p class="no-margin-bottom"><strong>Features</strong></p>
+                        <ul>@foreach($listing->features as $f)<li>{{ $f }}</li>@endforeach</ul>
+                    @endif
+                    @if($listing->how_to)
+                        <p class="no-margin-bottom"><strong>How to use / join</strong></p>
+                        <p style="white-space: pre-line;">{{ $listing->how_to }}</p>
+                    @endif
                     <ul class="list-unstyled">
+                        @foreach($listing->links ?? [] as $link)<li>{{ ucfirst($link['type']) }}: <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer nofollow">{{ $link['url'] }}</a></li>@endforeach
                         @if($listing->repo)<li>GitHub: <a href="https://github.com/{{ $listing->repo }}" target="_blank" rel="noopener noreferrer">{{ $listing->repo }}</a></li>@endif
                         @if($listing->website_url)<li>Website: <a href="{{ $listing->website_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ $listing->website_url }}</a></li>@endif
                         @if($listing->video_url)<li>Video: <a href="{{ $listing->video_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ $listing->video_url }}</a></li>@endif

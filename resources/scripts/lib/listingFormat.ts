@@ -1,4 +1,4 @@
-import type { Listing, ListingType } from '@/api/listings';
+import type { CommunityLinkType, Listing, ListingType } from '@/api/listings';
 import { PLATFORM_COLORS } from '@/lib/botFormat';
 import { categoryById } from '@/lib/storeCatalog';
 
@@ -56,4 +56,94 @@ export const videoPreview = (
     const vm = v.match(/^(?:https?:\/\/)?(?:www\.)?vimeo\.com\/(?:video\/)?(\d{5,12})(?:[?#/]|$)/);
 
     return vm ? { provider: 'vimeo', id: vm[1], thumbnail: null } : null;
+};
+
+export const COMMUNITY_TYPES: {
+    id: CommunityLinkType;
+    label: string;
+    color: string;
+    hosts: string[];
+    placeholder: string;
+}[] = [
+    {
+        id: 'discord',
+        label: 'Discord',
+        color: '#5865f2',
+        hosts: ['discord.gg', 'discord.com', 'discordapp.com'],
+        placeholder: 'https://discord.gg/yourinvite',
+    },
+    {
+        id: 'telegram',
+        label: 'Telegram',
+        color: '#229ed9',
+        hosts: ['t.me', 'telegram.me', 'telegram.dog'],
+        placeholder: 'https://t.me/yourgroup',
+    },
+    {
+        id: 'whatsapp',
+        label: 'WhatsApp',
+        color: '#25d366',
+        hosts: ['chat.whatsapp.com', 'whatsapp.com', 'wa.me'],
+        placeholder: 'https://chat.whatsapp.com/…',
+    },
+    {
+        id: 'youtube',
+        label: 'YouTube',
+        color: '#ff3b30',
+        hosts: ['youtube.com', 'youtu.be'],
+        placeholder: 'https://youtube.com/@yourchannel',
+    },
+    {
+        id: 'x',
+        label: 'X (Twitter)',
+        color: '#9ca3af',
+        hosts: ['x.com', 'twitter.com'],
+        placeholder: 'https://x.com/you',
+    },
+    {
+        id: 'instagram',
+        label: 'Instagram',
+        color: '#e4405f',
+        hosts: ['instagram.com'],
+        placeholder: 'https://instagram.com/you',
+    },
+    { id: 'tiktok', label: 'TikTok', color: '#9ca3af', hosts: ['tiktok.com'], placeholder: 'https://tiktok.com/@you' },
+    {
+        id: 'facebook',
+        label: 'Facebook',
+        color: '#1877f2',
+        hosts: ['facebook.com', 'fb.com', 'fb.me'],
+        placeholder: 'https://facebook.com/yourpage',
+    },
+    {
+        id: 'reddit',
+        label: 'Reddit',
+        color: '#ff4500',
+        hosts: ['reddit.com'],
+        placeholder: 'https://reddit.com/r/yourcommunity',
+    },
+    { id: 'github', label: 'GitHub', color: '#9ca3af', hosts: ['github.com'], placeholder: 'https://github.com/you' },
+    { id: 'website', label: 'Website', color: '#34d399', hosts: [], placeholder: 'https://…' },
+];
+
+export const communityType = (id: string) =>
+    COMMUNITY_TYPES.find((t) => t.id === id) ?? COMMUNITY_TYPES[COMMUNITY_TYPES.length - 1];
+
+/** Tells the person, before sending, when a link does not belong to the site its type names. The server checks again. */
+export const communityProblem = (type: CommunityLinkType, value: string): string | null => {
+    const v = value.trim();
+    if (v === '') return null;
+
+    let host = '';
+    try {
+        host = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`).hostname.toLowerCase().replace(/^(www|m)\./, '');
+    } catch {
+        return 'That is not a web address.';
+    }
+    if (!host.includes('.')) return 'That is not a web address.';
+
+    const t = communityType(type);
+    if (t.hosts.length > 0 && !t.hosts.includes(host)) return `That does not look like a ${t.label} link.`;
+
+    return null;
 };

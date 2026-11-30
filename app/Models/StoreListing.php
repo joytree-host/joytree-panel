@@ -18,9 +18,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $category
  * @property string|null $icon
  * @property string[]|null $screenshots
+ * @property string[]|null $features
+ * @property string|null $how_to
  * @property string|null $video_url
  * @property string|null $repo
  * @property string|null $website_url
+ * @property array<int, array{type: string, url: string}>|null $links
  * @property string $status pending|approved|rejected
  * @property string|null $reject_reason
  * @property \Carbon\CarbonImmutable|null $reviewed_at
@@ -48,6 +51,8 @@ class StoreListing extends Model
     protected $casts = [
         'user_id' => 'integer',
         'screenshots' => 'array',
+        'features' => 'array',
+        'links' => 'array',
         'reviewed_at' => 'datetime',
     ];
 
@@ -98,6 +103,9 @@ class StoreListing extends Model
             'tagline' => $this->tagline,
             'description' => $this->description,
             'category' => $this->category,
+            'features' => $this->features ?? [],
+            'how_to' => $this->how_to,
+            'links' => $this->links ?? [],
             'status' => $this->status,
             'reject_reason' => $this->reject_reason,
             'icon' => $this->icon ? $this->url($this->icon) : null,

@@ -1,4 +1,12 @@
-import { categoryLabel, imageProblem, listingTint, statusLabel, videoPreview } from '@/lib/listingFormat';
+import {
+    categoryLabel,
+    communityProblem,
+    communityType,
+    imageProblem,
+    listingTint,
+    statusLabel,
+    videoPreview,
+} from '@/lib/listingFormat';
 
 describe('categoryLabel', () => {
     it('names the known categories and falls back by type', () => {
@@ -59,5 +67,24 @@ describe('videoPreview', () => {
         expect(videoPreview('https://example.com/watch?v=dQw4w9WgXcQ')).toBeNull();
         expect(videoPreview('https://youtube.com.evil.test/watch?v=dQw4w9WgXcQ')).toBeNull();
         expect(videoPreview('')).toBeNull();
+    });
+});
+
+describe('communityProblem', () => {
+    it('accepts a link on the right site and ignores an empty one', () => {
+        expect(communityProblem('discord', 'https://discord.gg/abc')).toBeNull();
+        expect(communityProblem('telegram', 't.me/mygroup')).toBeNull();
+        expect(communityProblem('discord', '')).toBeNull();
+        expect(communityProblem('website', 'https://anything.example.org/page')).toBeNull();
+    });
+
+    it('catches the wrong site and things that are not addresses', () => {
+        expect(communityProblem('discord', 'https://t.me/x')).toMatch(/Discord/);
+        expect(communityProblem('discord', 'https://discord.gg.evil.test/x')).toMatch(/Discord/);
+        expect(communityProblem('website', 'not a link')).toMatch(/web address/);
+    });
+
+    it('falls back to website for an unknown type', () => {
+        expect(communityType('nope').id).toBe('website');
     });
 });
