@@ -5,6 +5,9 @@ mkdir -p /var/log/panel/logs/ /var/log/supervisord/ /var/log/nginx/ /var/log/php
   && chmod 777 /var/log/panel/logs/ \
   && ln -s /app/storage/logs/ /var/log/panel/
 
+## Joytree: this folder only exists when a volume is mounted on it; make sure it is there either way.
+mkdir -p /app/var
+
 ## check for .env file and generate app keys if missing
 if [ -f /app/var/.env ]; then
   echo "external vars exist."
@@ -90,6 +93,20 @@ done
 ## make sure the db is set up
 echo -e "Migrating and Seeding D.B"
 php artisan migrate --seed --force
+
+## Joytree: create the first admin from environment variables, because a hosted container has no terminal.
+## Set JOYTREE_ADMIN_USERNAME and JOYTREE_ADMIN_PASSWORD (and optionally JOYTREE_ADMIN_EMAIL), deploy once, sign in,
+## then delete JOYTREE_ADMIN_PASSWORD. It does nothing if that username already exists.
+if [ -n "$JOYTREE_ADMIN_USERNAME" ] && [ -n "$JOYTREE_ADMIN_PASSWORD" ]; then
+  if php artisan p:user:make --no-interaction --admin=1 \
+      --email="${JOYTREE_ADMIN_EMAIL:-$JOYTREE_ADMIN_USERNAME@users.joytree.invalid}" \
+      --username="$JOYTREE_ADMIN_USERNAME" --name-first="Joytree" --name-last="Admin" \
+      --password="$JOYTREE_ADMIN_PASSWORD" >/tmp/admin-create.log 2>&1; then
+    echo "Admin account created."
+  else
+    echo "Admin account not created (it may already exist)."
+  fi
+fi
 
 ## start cronjobs for the queue
 echo -e "Starting cron jobs."
