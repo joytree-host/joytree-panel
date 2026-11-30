@@ -126,3 +126,9 @@ export const deployBot = async (
 
     return { identifier: data.identifier, name: data.name, balance: data.balance };
 };
+
+export const getBotRepo = async (fullName: string): Promise<BotRepo> => {
+    const { data } = await http.get('/api/client/bots/repo', { params: { name: fullName } });
+
+    return rawToRepo(data);
+};

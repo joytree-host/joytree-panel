@@ -127,6 +127,11 @@
                                 <i class="fa fa-cubes"></i> <span>Server Plans</span>
                             </a>
                         </li>
+                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.listings') ?: 'active' }}">
+                            <a href="{{ route('admin.listings') }}">
+                                <i class="fa fa-th-large"></i> <span>Store Listings</span>
+                            </a>
+                        </li>
                         <li class="header">SERVICE MANAGEMENT</li>
                         <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.mounts') ?: 'active' }}">
                             <a href="{{ route('admin.mounts') }}">

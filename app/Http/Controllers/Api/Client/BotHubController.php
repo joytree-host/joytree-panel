@@ -71,6 +71,23 @@ class BotHubController extends ClientApiController
         return new JsonResponse($found);
     }
 
+    /** One repository, in the same shape as a search result. Used by store listings that point at a GitHub bot. */
+    public function repo(SearchBotsRequest $request): JsonResponse
+    {
+        $this->ensureEnabled();
+
+        try {
+            $repo = $this->hub->search()->repo((string) $request->query('name', ''));
+        } catch (BotHubException $e) {
+            if ($e->reason === BotHubException::RATE_LIMITED) {
+                throw new TooManyRequestsHttpException($e->retryAfter ?: 60, $e->getMessage());
+            }
+            throw new DisplayException($e->getMessage());
+        }
+
+        return new JsonResponse($repo);
+    }
+
     public function deploy(DeployBotRequest $request): JsonResponse
     {
         $this->ensureEnabled();

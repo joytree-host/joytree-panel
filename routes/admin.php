@@ -93,6 +93,21 @@ Route::group(['prefix' => 'coins'], function () {
 
 /*
 |--------------------------------------------------------------------------
+| Joytree community store listings
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/listings
+|
+*/
+Route::group(['prefix' => 'listings'], function () {
+    Route::get('/', [Admin\StoreListingController::class, 'index'])->name('admin.listings');
+    Route::post('/{listing:id}/approve', [Admin\StoreListingController::class, 'approve'])->name('admin.listings.approve');
+    Route::post('/{listing:id}/reject', [Admin\StoreListingController::class, 'reject'])->name('admin.listings.reject');
+    Route::delete('/{listing:id}', [Admin\StoreListingController::class, 'destroy'])->name('admin.listings.delete');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Joytree Server Plans Routes
 |--------------------------------------------------------------------------
 |

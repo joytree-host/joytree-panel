@@ -11,6 +11,9 @@ import routes from '@/routers/routes';
 import BotHubContainer from '@/components/bots/BotHubContainer';
 import StoreContainer from '@/components/store/StoreContainer';
 import GameDetail from '@/components/store/GameDetail';
+import ListingDetail from '@/components/store/ListingDetail';
+import PublishContainer from '@/components/store/PublishContainer';
+import MyListings from '@/components/store/MyListings';
 import CreateServerContainer from '@/components/deploy/CreateServerContainer';
 
 export default () => {
@@ -40,6 +43,18 @@ export default () => {
                         </Route>
                         <Route path={'/store'} exact>
                             <StoreContainer />
+                        </Route>
+                        <Route path={'/store/publish'} exact>
+                            <PublishContainer />
+                        </Route>
+                        <Route path={'/store/publish/:id'} exact>
+                            <PublishContainer />
+                        </Route>
+                        <Route path={'/store/mine'} exact>
+                            <MyListings />
+                        </Route>
+                        <Route path={'/store/community/:id'} exact>
+                            <ListingDetail />
                         </Route>
                         <Route path={'/store/:eggId'} exact>
                             <GameDetail />

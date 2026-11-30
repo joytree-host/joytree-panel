@@ -26,9 +26,20 @@ Route::prefix('/deploy')->group(function () {
     Route::post('/', [Client\DeployController::class, 'store'])->middleware('throttle:5,10');
 });
 
+// Joytree: bots and games people publish in the store.
+Route::prefix('/store/listings')->group(function () {
+    Route::get('/', [Client\StoreListingController::class, 'index']);
+    Route::get('/mine', [Client\StoreListingController::class, 'mine']);
+    Route::get('/{id}', [Client\StoreListingController::class, 'show'])->where('id', '[0-9]+');
+    Route::post('/', [Client\StoreListingController::class, 'store'])->middleware('throttle:6,10');
+    Route::post('/{id}', [Client\StoreListingController::class, 'update'])->where('id', '[0-9]+')->middleware('throttle:12,10');
+    Route::delete('/{id}', [Client\StoreListingController::class, 'destroy'])->where('id', '[0-9]+');
+});
+
 Route::prefix('/bots')->group(function () {
     Route::get('/', [Client\BotHubController::class, 'index']);
     Route::get('/search', [Client\BotHubController::class, 'search'])->middleware('throttle:40,1');
+    Route::get('/repo', [Client\BotHubController::class, 'repo'])->middleware('throttle:40,1');
     Route::post('/deploy', [Client\BotHubController::class, 'deploy'])->middleware('throttle:5,10');
 });
 
