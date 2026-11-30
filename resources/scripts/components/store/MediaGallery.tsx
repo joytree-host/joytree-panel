@@ -96,15 +96,18 @@ export default ({ video, screenshots }: Props) => {
                 className={'-mx-3 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2 sm:mx-0 sm:px-0'}
                 style={{ scrollbarWidth: 'none' }}
             >
-                {video && <VideoPreview video={video} className={'w-[78%] flex-none snap-start sm:w-[22rem]'} />}
+                {video && (
+                    <VideoPreview video={video} className={'w-[78%] flex-none snap-start sm:w-[22rem] lg:w-[34rem]'} />
+                )}
                 {screenshots.map((src, i) => (
                     <button
                         key={src}
                         type={'button'}
                         onClick={() => setOpen(i)}
                         aria-label={`Open screenshot ${i + 1}`}
-                        className={'flex-none snap-start overflow-hidden rounded-2xl bg-gray-700'}
-                        style={{ height: '12.5rem' }}
+                        className={
+                            'h-[12.5rem] flex-none snap-start overflow-hidden rounded-2xl bg-gray-700 lg:h-[19.125rem]'
+                        }
                     >
                         <img
                             src={src}

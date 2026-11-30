@@ -38,7 +38,7 @@ export default ({ links }: { links: CommunityLink[] }) => {
     return (
         <section aria-label={'Community'}>
             <h2 className={'mb-3 mt-8 font-header text-xl font-medium text-gray-50'}>Join the community</h2>
-            <div className={'grid grid-cols-1 gap-2 sm:grid-cols-2'}>
+            <div className={'grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1'}>
                 {links.map((l) => {
                     const t = communityType(l.type);
                     let host = '';

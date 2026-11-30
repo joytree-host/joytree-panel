@@ -143,7 +143,7 @@ export default () => {
 
     return (
         <PageContentBlock title={egg.name}>
-            <div className={'mx-auto max-w-3xl'}>
+            <div className={'mx-auto w-full max-w-6xl'}>
                 <button
                     type={'button'}
                     onClick={() => (history.length > 1 ? history.goBack() : history.push('/store'))}
@@ -169,189 +169,207 @@ export default () => {
                     </div>
                 </div>
 
-                {/* install */}
-                <button
-                    type={'button'}
-                    onClick={install}
-                    disabled={busy || blocker !== null}
-                    className={
-                        'mt-6 w-full rounded-full bg-primary-500 py-3.5 text-base font-medium text-primary-50 shadow transition-colors hover:bg-primary-400 disabled:cursor-not-allowed disabled:opacity-50'
-                    }
-                >
-                    {busy ? 'Installing…' : plan ? `Install · ${priceLabel(plan.price)}` : 'Install'}
-                </button>
-                <p className={'mt-2 text-sm text-gray-300'} role={blocker ? 'note' : undefined}>
-                    {blocker ?? 'Starts on your account right away. '}
-                    {!blocker && (
-                        <span>
-                            You have <strong className={'text-gray-100'}>{coins.toLocaleString()}</strong> coins.
-                        </span>
-                    )}
-                </p>
-                {problem && (
-                    <p role={'alert'} className={'mt-2 text-sm text-red-400'}>
-                        {problem}
-                    </p>
-                )}
-
-                {/* plans */}
-                <h2 className={'mb-3 mt-8 font-header text-xl font-medium text-gray-50'}>Choose a size</h2>
-                <div
-                    className={
-                        '-mx-3 flex snap-x gap-3 overflow-x-auto px-3 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0'
-                    }
-                    role={'radiogroup'}
-                    aria-label={'Plan'}
-                    style={{ scrollbarWidth: 'none' }}
-                >
-                    {options.plans.map((p) => {
-                        const selected = p.id === planId;
-
-                        return (
-                            <button
-                                key={p.id}
-                                type={'button'}
-                                role={'radio'}
-                                aria-checked={selected}
-                                onClick={() => setPlanId(p.id)}
-                                className={`relative w-56 flex-none snap-start rounded-2xl border-2 p-4 text-left transition-colors sm:w-auto ${
-                                    selected
-                                        ? 'border-primary-500 bg-gray-600'
-                                        : 'border-gray-500 bg-gray-700 hover:border-gray-400'
-                                }`}
-                            >
-                                {selected && (
-                                    <span
-                                        className={
-                                            'absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary-500 text-2xs text-primary-50'
-                                        }
-                                    >
-                                        <FontAwesomeIcon icon={faCheck} />
-                                    </span>
-                                )}
-                                <p className={'font-medium text-gray-50'}>{p.name}</p>
-                                <p className={'mt-0.5 text-lg font-semibold text-gray-50'}>{priceLabel(p.price)}</p>
-                                <ul className={'mt-2 space-y-0.5 text-xs text-gray-200'}>
-                                    <li>{memoryLabel(p.memory)} memory</li>
-                                    <li>{cpuLabel(p.cpu)}</li>
-                                    <li>{diskLabel(p.disk)} storage</li>
-                                    <li>
-                                        {countLabel(p.backups, 'backup')} · {countLabel(p.databases, 'database')}
-                                    </li>
-                                </ul>
-                                {p.description && <p className={'mt-2 text-2xs text-gray-300'}>{p.description}</p>}
-                            </button>
-                        );
-                    })}
-                </div>
-
-                {/* about */}
-                <h2
-                    className={
-                        'mb-2 mt-8 flex items-center justify-between font-header text-xl font-medium text-gray-50'
-                    }
-                >
-                    About this {entry.category.kind === 'game' ? 'game' : 'app'}
-                    <FontAwesomeIcon icon={faArrowRight} className={'text-base text-gray-300'} />
-                </h2>
-                <p className={'whitespace-pre-line text-gray-200'}>
-                    {egg.description ||
-                        `Run your own ${egg.name} server on Joytree. Pick a size, tap Install, and it is ready in moments.`}
-                </p>
-                <div className={'mt-4 flex flex-wrap gap-2'}>
-                    {tagsOf(egg).map((t) => (
-                        <span key={t} className={'rounded-xl border border-gray-400 px-4 py-2 text-sm text-gray-100'}>
-                            {t}
-                        </span>
-                    ))}
-                </div>
-
-                {/* optional settings */}
-                <button
-                    type={'button'}
-                    onClick={() => setMoreOpen((o) => !o)}
-                    aria-expanded={moreOpen}
-                    className={
-                        'mt-8 flex w-full items-center justify-between rounded-xl bg-gray-700 px-4 py-3 text-left text-gray-50 hover:bg-gray-600'
-                    }
-                >
-                    <span className={'font-medium'}>Install options</span>
-                    <FontAwesomeIcon
-                        icon={faChevronDown}
-                        className={`transition-transform ${moreOpen ? 'rotate-180' : ''}`}
-                    />
-                </button>
-                {moreOpen && (
-                    <div className={'mt-3 space-y-4 rounded-xl border border-gray-500 bg-gray-700 p-4'}>
-                        <div>
-                            <label htmlFor={'srv-name'} className={fieldLabel}>
-                                Server name
-                            </label>
-                            <input
-                                id={'srv-name'}
-                                className={field}
-                                value={name}
-                                maxLength={100}
-                                onChange={(e) => setName(e.target.value)}
-                            />
-                        </div>
-                        <div>
-                            <label htmlFor={'srv-loc'} className={fieldLabel}>
-                                Location
-                            </label>
-                            <select
-                                id={'srv-loc'}
-                                className={field}
-                                value={locationId ?? ''}
-                                onChange={(e) => setLocationId(Number(e.target.value))}
-                            >
-                                {locations.map((l) => (
-                                    <option
-                                        key={l.id}
-                                        value={l.id}
-                                        disabled={!plan || !l.availablePlans.includes(plan.id)}
-                                    >
-                                        {l.long || l.short}
-                                        {plan && !l.availablePlans.includes(plan.id) ? ' (full)' : ''}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-                        {egg.variables.map((v) => (
-                            <div key={v.envVariable}>
-                                <label htmlFor={`var-${v.envVariable}`} className={fieldLabel}>
-                                    {v.name}
-                                </label>
-                                <input
-                                    id={`var-${v.envVariable}`}
-                                    className={field}
-                                    value={vars[v.envVariable] ?? ''}
-                                    onChange={(e) => setVars((cur) => ({ ...cur, [v.envVariable]: e.target.value }))}
-                                />
-                                {v.description && <p className={'mt-1 text-2xs text-gray-300'}>{v.description}</p>}
-                            </div>
-                        ))}
+                <div className={'lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12'}>
+                    <div className={'lg:order-2 lg:sticky lg:top-6 lg:self-start'}>
+                        {/* install */}
+                        <button
+                            type={'button'}
+                            onClick={install}
+                            disabled={busy || blocker !== null}
+                            className={
+                                'mt-6 w-full rounded-full bg-primary-500 py-3.5 text-base font-medium text-primary-50 shadow transition-colors hover:bg-primary-400 disabled:cursor-not-allowed disabled:opacity-50'
+                            }
+                        >
+                            {busy ? 'Installing…' : plan ? `Install · ${priceLabel(plan.price)}` : 'Install'}
+                        </button>
+                        <p className={'mt-2 text-sm text-gray-300'} role={blocker ? 'note' : undefined}>
+                            {blocker ?? 'Starts on your account right away. '}
+                            {!blocker && (
+                                <span>
+                                    You have <strong className={'text-gray-100'}>{coins.toLocaleString()}</strong>{' '}
+                                    coins.
+                                </span>
+                            )}
+                        </p>
+                        {problem && (
+                            <p role={'alert'} className={'mt-2 text-sm text-red-400'}>
+                                {problem}
+                            </p>
+                        )}
                     </div>
-                )}
+                    <div className={'min-w-0 lg:order-1'}>
+                        {/* plans */}
+                        <h2 className={'mb-3 mt-8 font-header text-xl font-medium text-gray-50'}>Choose a size</h2>
+                        <div
+                            className={
+                                '-mx-3 flex snap-x gap-3 overflow-x-auto px-3 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0'
+                            }
+                            role={'radiogroup'}
+                            aria-label={'Plan'}
+                            style={{ scrollbarWidth: 'none' }}
+                        >
+                            {options.plans.map((p) => {
+                                const selected = p.id === planId;
 
-                {options.maxServers > 0 && (
-                    <p className={'mt-4 text-xs text-gray-300'}>
-                        You are using {options.ownedServers} of {options.maxServers} server slots.
-                    </p>
-                )}
+                                return (
+                                    <button
+                                        key={p.id}
+                                        type={'button'}
+                                        role={'radio'}
+                                        aria-checked={selected}
+                                        onClick={() => setPlanId(p.id)}
+                                        className={`relative w-56 flex-none snap-start rounded-2xl border-2 p-4 text-left transition-colors sm:w-auto ${
+                                            selected
+                                                ? 'border-primary-500 bg-gray-600'
+                                                : 'border-gray-500 bg-gray-700 hover:border-gray-400'
+                                        }`}
+                                    >
+                                        {selected && (
+                                            <span
+                                                className={
+                                                    'absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary-500 text-2xs text-primary-50'
+                                                }
+                                            >
+                                                <FontAwesomeIcon icon={faCheck} />
+                                            </span>
+                                        )}
+                                        <p className={'font-medium text-gray-50'}>{p.name}</p>
+                                        <p className={'mt-0.5 text-lg font-semibold text-gray-50'}>
+                                            {priceLabel(p.price)}
+                                        </p>
+                                        <ul className={'mt-2 space-y-0.5 text-xs text-gray-200'}>
+                                            <li>{memoryLabel(p.memory)} memory</li>
+                                            <li>{cpuLabel(p.cpu)}</li>
+                                            <li>{diskLabel(p.disk)} storage</li>
+                                            <li>
+                                                {countLabel(p.backups, 'backup')} ·{' '}
+                                                {countLabel(p.databases, 'database')}
+                                            </li>
+                                        </ul>
+                                        {p.description && (
+                                            <p className={'mt-2 text-2xs text-gray-300'}>{p.description}</p>
+                                        )}
+                                    </button>
+                                );
+                            })}
+                        </div>
 
-                {similar.length > 0 && (
-                    <Carousel title={`More ${entry.category.label}`}>
-                        {similar.map((e) => (
-                            <ShelfCard
-                                key={e.egg.id}
-                                egg={e.egg}
-                                cheapest={cheapest}
-                                onOpen={() => history.push(`/store/${e.egg.id}`)}
+                        {/* about */}
+                        <h2
+                            className={
+                                'mb-2 mt-8 flex items-center justify-between font-header text-xl font-medium text-gray-50'
+                            }
+                        >
+                            About this {entry.category.kind === 'game' ? 'game' : 'app'}
+                            <FontAwesomeIcon icon={faArrowRight} className={'text-base text-gray-300'} />
+                        </h2>
+                        <p className={'whitespace-pre-line text-gray-200'}>
+                            {egg.description ||
+                                `Run your own ${egg.name} server on Joytree. Pick a size, tap Install, and it is ready in moments.`}
+                        </p>
+                        <div className={'mt-4 flex flex-wrap gap-2'}>
+                            {tagsOf(egg).map((t) => (
+                                <span
+                                    key={t}
+                                    className={'rounded-xl border border-gray-400 px-4 py-2 text-sm text-gray-100'}
+                                >
+                                    {t}
+                                </span>
+                            ))}
+                        </div>
+
+                        {/* optional settings */}
+                        <button
+                            type={'button'}
+                            onClick={() => setMoreOpen((o) => !o)}
+                            aria-expanded={moreOpen}
+                            className={
+                                'mt-8 flex w-full items-center justify-between rounded-xl bg-gray-700 px-4 py-3 text-left text-gray-50 hover:bg-gray-600'
+                            }
+                        >
+                            <span className={'font-medium'}>Install options</span>
+                            <FontAwesomeIcon
+                                icon={faChevronDown}
+                                className={`transition-transform ${moreOpen ? 'rotate-180' : ''}`}
                             />
-                        ))}
-                    </Carousel>
-                )}
+                        </button>
+                        {moreOpen && (
+                            <div className={'mt-3 space-y-4 rounded-xl border border-gray-500 bg-gray-700 p-4'}>
+                                <div>
+                                    <label htmlFor={'srv-name'} className={fieldLabel}>
+                                        Server name
+                                    </label>
+                                    <input
+                                        id={'srv-name'}
+                                        className={field}
+                                        value={name}
+                                        maxLength={100}
+                                        onChange={(e) => setName(e.target.value)}
+                                    />
+                                </div>
+                                <div>
+                                    <label htmlFor={'srv-loc'} className={fieldLabel}>
+                                        Location
+                                    </label>
+                                    <select
+                                        id={'srv-loc'}
+                                        className={field}
+                                        value={locationId ?? ''}
+                                        onChange={(e) => setLocationId(Number(e.target.value))}
+                                    >
+                                        {locations.map((l) => (
+                                            <option
+                                                key={l.id}
+                                                value={l.id}
+                                                disabled={!plan || !l.availablePlans.includes(plan.id)}
+                                            >
+                                                {l.long || l.short}
+                                                {plan && !l.availablePlans.includes(plan.id) ? ' (full)' : ''}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                                {egg.variables.map((v) => (
+                                    <div key={v.envVariable}>
+                                        <label htmlFor={`var-${v.envVariable}`} className={fieldLabel}>
+                                            {v.name}
+                                        </label>
+                                        <input
+                                            id={`var-${v.envVariable}`}
+                                            className={field}
+                                            value={vars[v.envVariable] ?? ''}
+                                            onChange={(e) =>
+                                                setVars((cur) => ({ ...cur, [v.envVariable]: e.target.value }))
+                                            }
+                                        />
+                                        {v.description && (
+                                            <p className={'mt-1 text-2xs text-gray-300'}>{v.description}</p>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+
+                        {options.maxServers > 0 && (
+                            <p className={'mt-4 text-xs text-gray-300'}>
+                                You are using {options.ownedServers} of {options.maxServers} server slots.
+                            </p>
+                        )}
+
+                        {similar.length > 0 && (
+                            <Carousel title={`More ${entry.category.label}`}>
+                                {similar.map((e) => (
+                                    <ShelfCard
+                                        key={e.egg.id}
+                                        egg={e.egg}
+                                        cheapest={cheapest}
+                                        onOpen={() => history.push(`/store/${e.egg.id}`)}
+                                    />
+                                ))}
+                            </Carousel>
+                        )}
+                    </div>
+                </div>
             </div>
         </PageContentBlock>
     );
